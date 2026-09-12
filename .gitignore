@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-electron
+*.local
+.DS_Store
+
+.env
+eval/.env
+eval/results/
+eval/*.db
+eval/*.db-journal
+eval/*.db-wal
+eval/*.db-shm

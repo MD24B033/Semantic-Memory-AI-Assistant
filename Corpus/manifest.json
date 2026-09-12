@@ -1,0 +1,225 @@
+{
+  "generated": "deterministic, seed 20260301",
+  "total": 500,
+  "persona": "persona.md",
+  "note": "line numbers are 1-based and correspond to lines in corpus.jsonl",
+  "planted": [
+    {
+      "tag": "fact-priya-manager",
+      "app_context": "messages",
+      "raw_asr": "um so priya is my manager she runs the platform team",
+      "line": 16,
+      "occurred_at": "2026-03-04T16:50:21.000Z"
+    },
+    {
+      "tag": "fact-bruno-beagle",
+      "app_context": "messages",
+      "raw_asr": "bruno is my dog hes a beagle",
+      "line": 30,
+      "occurred_at": "2026-03-09T09:27:22.000Z"
+    },
+    {
+      "tag": "fact-staging-railway",
+      "app_context": "messages",
+      "raw_asr": "our staging environment is on railway not vercel we moved last month",
+      "line": 46,
+      "occurred_at": "2026-03-11T14:19:06.000Z"
+    },
+    {
+      "tag": "fact-reena-qa",
+      "app_context": "messages",
+      "raw_asr": "reena runs the release checklist for us",
+      "line": 62,
+      "occurred_at": "2026-03-16T10:17:55.000Z"
+    },
+    {
+      "tag": "pref-short-1",
+      "app_context": "messages",
+      "raw_asr": "okay so keep this short priya doesnt read long messages",
+      "line": 76,
+      "occurred_at": "2026-03-18T12:04:07.000Z"
+    },
+    {
+      "tag": "pref-short-2",
+      "app_context": "messages",
+      "raw_asr": "um make this shorter i dont want a wall of text in slack",
+      "line": 89,
+      "occurred_at": "2026-03-20T10:10:50.000Z"
+    },
+    {
+      "tag": "pref-short-3",
+      "app_context": "messages",
+      "raw_asr": "shorter again please just the key point",
+      "line": 107,
+      "occurred_at": "2026-03-25T13:08:35.000Z"
+    },
+    {
+      "tag": "pref-short-4",
+      "app_context": "messages",
+      "raw_asr": "trim this down its too long for a message",
+      "line": 120,
+      "occurred_at": "2026-03-30T09:03:33.000Z"
+    },
+    {
+      "tag": "skill-ts-react",
+      "app_context": "code",
+      "raw_asr": "i mostly work in typescript and react these days",
+      "line": 137,
+      "occurred_at": "2026-04-01T11:17:52.000Z"
+    },
+    {
+      "tag": "skill-rust-rusty",
+      "app_context": "code",
+      "raw_asr": "i havent touched rust in years so keep explanations basic",
+      "line": 152,
+      "occurred_at": "2026-04-03T12:41:06.000Z"
+    },
+    {
+      "tag": "super-standup-before",
+      "app_context": "messages",
+      "raw_asr": "standup is at nine every morning",
+      "line": 166,
+      "occurred_at": "2026-04-08T11:06:35.000Z"
+    },
+    {
+      "tag": "super-standup-after",
+      "app_context": "messages",
+      "raw_asr": "heads up standup moves to nine thirty starting monday",
+      "line": 181,
+      "occurred_at": "2026-04-10T10:16:06.000Z"
+    },
+    {
+      "tag": "super-standup-back",
+      "app_context": "messages",
+      "raw_asr": "were back to nine for standup from next week",
+      "line": 195,
+      "occurred_at": "2026-04-14T11:01:41.000Z"
+    },
+    {
+      "tag": "super-release-before",
+      "app_context": "messages",
+      "raw_asr": "releases go out tuesday mornings",
+      "line": 211,
+      "occurred_at": "2026-04-16T11:25:54.000Z"
+    },
+    {
+      "tag": "super-release-after",
+      "app_context": "messages",
+      "raw_asr": "release day is moving to thursday from june",
+      "line": 226,
+      "occurred_at": "2026-04-20T11:30:45.000Z"
+    },
+    {
+      "tag": "contradiction-bruno",
+      "app_context": "messages",
+      "raw_asr": "bruno is actually a labrador not a beagle i always get that wrong",
+      "line": 241,
+      "occurred_at": "2026-04-22T13:53:08.000Z"
+    },
+    {
+      "tag": "dist-sid-1-joined",
+      "app_context": "messages",
+      "raw_asr": "sid arth joined the team last month",
+      "line": 257,
+      "occurred_at": "2026-04-27T12:54:08.000Z"
+    },
+    {
+      "tag": "dist-sid-2-role",
+      "app_context": "messages",
+      "raw_asr": "hes taking over the auth migration from me",
+      "line": 271,
+      "occurred_at": "2026-04-29T12:55:02.000Z"
+    },
+    {
+      "tag": "dist-sid-3-blocking",
+      "app_context": "messages",
+      "raw_asr": "siddarths review is whats blocking the release right now",
+      "line": 290,
+      "occurred_at": "2026-05-01T12:55:57.000Z"
+    },
+    {
+      "tag": "dist-amit-1-owns",
+      "app_context": "mail",
+      "raw_asr": "amit owns the q3 roadmap doc",
+      "line": 301,
+      "occurred_at": "2026-05-05T12:50:14.000Z"
+    },
+    {
+      "tag": "dist-amit-2-due",
+      "app_context": "mail",
+      "raw_asr": "the q3 doc is due end of may",
+      "line": 316,
+      "occurred_at": "2026-05-08T10:00:12.000Z"
+    },
+    {
+      "tag": "dist-amit-3-commit",
+      "app_context": "mail",
+      "raw_asr": "told amit id have my section of the q3 doc in by friday",
+      "line": 330,
+      "occurred_at": "2026-05-11T11:25:02.000Z"
+    },
+    {
+      "tag": "temp-formal-once",
+      "app_context": "mail",
+      "raw_asr": "just for this one make it really formal its going to the vendor",
+      "line": 345,
+      "occurred_at": "2026-05-13T14:13:32.000Z"
+    },
+    {
+      "tag": "temp-bullets-once",
+      "app_context": "mail",
+      "raw_asr": "write this next one in bullet points only for the exec summary",
+      "line": 358,
+      "occurred_at": "2026-05-18T10:05:48.000Z"
+    },
+    {
+      "tag": "episode-retry-push",
+      "app_context": "code",
+      "raw_asr": "pushed the retry handler fix at about four thirty today",
+      "line": 372,
+      "occurred_at": "2026-05-20T09:23:08.000Z"
+    },
+    {
+      "tag": "episode-retry-spec",
+      "app_context": "code",
+      "raw_asr": "the retry handler should only retry four two nines and keep the session alive",
+      "line": 391,
+      "occurred_at": "2026-05-22T12:55:31.000Z"
+    },
+    {
+      "tag": "episode-ws-tests",
+      "app_context": "code",
+      "raw_asr": "ran the websocket tests before pushing all green",
+      "line": 406,
+      "occurred_at": "2026-05-26T12:46:09.000Z"
+    },
+    {
+      "tag": "episode-priya-moved",
+      "app_context": "messages",
+      "raw_asr": "priya moved to the infra team this week",
+      "line": 423,
+      "occurred_at": "2026-05-29T09:12:17.000Z"
+    },
+    {
+      "tag": "episode-incident",
+      "app_context": "messages",
+      "raw_asr": "we had the incident on the payments service on thursday afternoon",
+      "line": 437,
+      "occurred_at": "2026-05-29T09:43:43.000Z"
+    },
+    {
+      "tag": "orphan-lunch",
+      "app_context": "messages",
+      "raw_asr": "grabbed lunch at the place near the office",
+      "line": 449,
+      "occurred_at": "2026-05-29T10:23:39.000Z"
+    },
+    {
+      "tag": "orphan-wifi",
+      "app_context": "messages",
+      "raw_asr": "the office wifi was down for an hour",
+      "line": 493,
+      "occurred_at": "2026-05-29T12:57:49.000Z"
+    }
+  ]
+}

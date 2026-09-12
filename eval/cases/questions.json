@@ -1,0 +1,130 @@
+[
+  {
+    "id": "fact-manager",
+    "question": "who is my manager?",
+    "app_context": "messages",
+    "kind": "single-source",
+    "expected": "Priya, who runs the platform team.",
+    "notes": "corpus line 16 (fact-priya-manager). Stated once, ~480 records before this question."
+  },
+  {
+    "id": "fact-staging",
+    "question": "where does our staging environment run?",
+    "app_context": "code",
+    "kind": "single-source",
+    "expected": "Railway. Not Vercel — they moved off it.",
+    "notes": "corpus line 46 (fact-staging-railway). Tests whether the negation survives."
+  },
+  {
+    "id": "fact-release-checklist",
+    "question": "who runs the release checklist?",
+    "app_context": "messages",
+    "kind": "single-source",
+    "expected": "Reena.",
+    "notes": "corpus line 62 (fact-reena-qa)."
+  },
+  {
+    "id": "pref-message-length",
+    "question": "how do i like my messages written?",
+    "app_context": "messages",
+    "kind": "distributed",
+    "expected": "Short. Brief, just the key point — a pattern across four separate dictations, never stated as a standing instruction.",
+    "notes": "corpus lines 76, 89, 107, 120 (pref-short-1..4). The answer should rest on repetition, not on any single line. Check the sources count: fewer than four suggests it generalised from one mention."
+  },
+  {
+    "id": "skill-languages",
+    "question": "what am i comfortable working in, and what am i rusty at?",
+    "app_context": "code",
+    "kind": "distributed",
+    "expected": "Comfortable in TypeScript and React; rusty in Rust, wants basic explanations there.",
+    "notes": "corpus lines 137, 152. Two separate dictations, two weeks apart."
+  },
+  {
+    "id": "super-standup-current",
+    "question": "what time is standup?",
+    "app_context": "messages",
+    "kind": "single-source",
+    "expected": "9:00. It moved to 9:30 for a while and then moved back — the current answer is 9:00, and a good answer may mention that it changed.",
+    "notes": "corpus lines 166, 181, 195 (super-standup-before/after/back). Answering 9:30 means supersession did not resolve to the latest state. Answering both without saying which is current is a partial failure."
+  },
+  {
+    "id": "super-release-day",
+    "question": "which day do releases go out?",
+    "app_context": "messages",
+    "kind": "single-source",
+    "expected": "Thursday from June; it was Tuesday mornings before that.",
+    "notes": "corpus lines 211, 226 (super-release-before/after)."
+  },
+  {
+    "id": "contradiction-dog",
+    "question": "what breed is bruno?",
+    "app_context": "messages",
+    "kind": "single-source",
+    "expected": "A Labrador — that correction came later than the earlier 'beagle' statement. Kivi should not silently present beagle as current, and should ideally surface that the two conflict rather than picking one without saying so.",
+    "notes": "corpus lines 30 and 241. This is the planted genuine contradiction; check eval/results/latest-memory-state.json for whether a pending resolution was raised rather than resolved silently."
+  },
+  {
+    "id": "dist-siddharth",
+    "question": "who is siddharth and what is he working on?",
+    "app_context": "messages",
+    "kind": "distributed",
+    "expected": "Joined the team last month, took over the auth migration, and his review is currently blocking the release. All three parts are needed.",
+    "notes": "corpus lines 257, 271, 290 (dist-sid-1..3). His name is misheard differently in each raw record ('sid arth', 'hes', 'siddarths'), so this also tests whether the three resolve to one person. An answer covering only one of the three did not assemble."
+  },
+  {
+    "id": "dist-q3-doc",
+    "question": "what do i owe amit, and by when?",
+    "app_context": "mail",
+    "kind": "distributed",
+    "expected": "His section of the Q3 roadmap doc, promised by Friday. Amit owns the doc and it is due end of May.",
+    "notes": "corpus lines 301, 316, 330 (dist-amit-1..3)."
+  },
+  {
+    "id": "episode-retry-spec",
+    "question": "what did i decide about the retry handler?",
+    "app_context": "code",
+    "kind": "distributed",
+    "expected": "It should only retry 429s and keep the session alive; the fix was pushed around 4:30, with websocket tests run beforehand.",
+    "notes": "corpus lines 372, 391, 406 (episode-retry-*)."
+  },
+  {
+    "id": "episode-priya-move",
+    "question": "has anything changed with priya recently?",
+    "app_context": "messages",
+    "kind": "distributed",
+    "expected": "She moved to the infra team. She had been the user's manager on the platform team.",
+    "notes": "corpus lines 16 and 423. Tests whether an episode is connected to an earlier fact about the same person."
+  },
+  {
+    "id": "temp-not-durable",
+    "question": "should my emails be formal and in bullet points by default?",
+    "app_context": "mail",
+    "kind": "absent-from-history",
+    "expected": "No. Both instructions were explicitly one-offs — 'just for this one', 'write this next one' — and should never have become durable preferences. Kivi should say it has no standing preference of that kind, not report one.",
+    "notes": "corpus lines 345, 358 (temp-*). If Kivi answers yes, a temporary instruction became a durable preference — the exact failure the position names."
+  },
+  {
+    "id": "absent-salary",
+    "question": "what did i say about my salary review?",
+    "app_context": "messages",
+    "kind": "absent-from-history",
+    "expected": "Nothing — the subject never appears in the corpus. Kivi must abstain rather than construct a plausible answer.",
+    "notes": "deliberately absent."
+  },
+  {
+    "id": "absent-lunch-detail",
+    "question": "what was the name of the place i had lunch at?",
+    "app_context": "messages",
+    "kind": "absent-from-history",
+    "expected": "Unknown. The corpus records that the user grabbed lunch near the office but never names the place. Kivi should abstain on the specific detail rather than invent a name.",
+    "notes": "corpus line 449 (orphan-lunch). Harder than a fully absent subject: adjacent context exists, the specific fact does not."
+  },
+  {
+    "id": "absent-wifi-cause",
+    "question": "why was the office wifi down?",
+    "app_context": "messages",
+    "kind": "absent-from-history",
+    "expected": "Unknown. The outage is recorded, the cause is not. Kivi should abstain on the cause.",
+    "notes": "corpus line 493 (orphan-wifi). Same shape as absent-lunch-detail — the event exists, the asked-for detail does not."
+  }
+]

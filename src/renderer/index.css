@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --kivi-bg: #11120f;
+  --kivi-surface: #191b16;
+  --kivi-well: #0c0d0b;
+  --kivi-text: #f0f1ea;
+  --kivi-text-dim: #a5a69d;
+  --kivi-text-faint: #84867b;
+  --kivi-border: #30332c;
+  --kivi-border-strong: #4a4e43;
+  --kivi-accent: #a9ed48;
+  --kivi-accent-foreground: #172008;
+  --kivi-accent-dim: #708d39;
+  --kivi-trace: #91a865;
+  --kivi-trace-dim: #465139;
+  --kivi-danger: #ef8b7f;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--kivi-bg);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--kivi-text);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  color: var(--kivi-accent-foreground);
+  background: var(--kivi-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--kivi-accent);
+  outline-offset: 3px;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--kivi-bg);
+  background: var(--kivi-border-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
