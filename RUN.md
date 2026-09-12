@@ -37,10 +37,10 @@ The project's `postinstall` script automatically rebuilds `better-sqlite3` for E
 electron-rebuild -f -w better-sqlite3
 ```
 
-If the native SQLite module needs to be rebuilt manually:
+If the native SQLite module needs to be rebuilt manually for Electron, use:
 
 ```bash
-npm rebuild better-sqlite3
+npx electron-rebuild -f -w better-sqlite3
 ```
 
 ---
@@ -73,7 +73,9 @@ This runs:
 
 ```text
 TypeScript build
+
         ↓
+
 Vite build
 ```
 
@@ -107,36 +109,64 @@ This does not modify the compiled output.
 
 # 6. Environment Variables
 
-Kivi's evaluation system uses a separate environment file.
+Kivi uses the following environment variables.
 
-Create:
+| Variable | Required | Purpose |
+|---|---|---|
+| `GROQ_API_KEY` | Yes for LLM-backed features | Groq API key used for LLM operations |
+| `KIVI_DB_PATH` | No | Optional override for the SQLite database path |
 
-```text
-eval/.env
-```
+## `GROQ_API_KEY`
 
-from:
+`GROQ_API_KEY` is required for LLM-backed functionality.
 
-```text
-eval/.env.example
-```
-
-On Windows:
-
-```bash
-copy eval\.env.example eval\.env
-```
-
-Then configure:
+Example:
 
 ```env
-KIVI_DB_PATH=./eval/results/eval.db
 GROQ_API_KEY=your_groq_api_key_here
 ```
 
-Replace the placeholder with the actual Groq API key.
+## `KIVI_DB_PATH`
 
-Do not commit `eval/.env` or API keys to Git.
+`KIVI_DB_PATH` is optional.
+
+If it is not set, Kivi uses the Electron user-data directory for its SQLite database.
+
+On Windows this is normally:
+
+```text
+%APPDATA%\kivi\kivi.db
+```
+
+For evaluation, the database can be explicitly configured as:
+
+```env
+KIVI_DB_PATH=./eval/results/eval.db
+```
+
+### Important
+
+The main Electron application does **not** automatically load a `.env` file.
+
+Environment variables must therefore be available to the process that launches the application.
+
+For Windows CMD:
+
+```cmd
+set GROQ_API_KEY=your_groq_api_key
+npm run dev
+```
+
+For PowerShell:
+
+```powershell
+$env:GROQ_API_KEY="your_groq_api_key"
+npm run dev
+```
+
+The evaluation scripts may use `eval/.env` as described below.
+
+Do not commit API keys to Git.
 
 ---
 
@@ -156,7 +186,77 @@ The evaluation harness should never accidentally modify the real Kivi database.
 
 ---
 
-# 8. Evaluation Corpus
+# 8. Database Creation and Migrations
+
+There is no separate database creation command for the normal Electron application.
+
+When Kivi starts, it:
+
+1. Opens the SQLite database.
+2. Creates the migration tracking table if necessary.
+3. Finds pending SQL migrations.
+4. Runs migrations in filename order.
+5. Records successfully applied migrations.
+
+Current migrations are located in:
+
+```text
+migrations/
+```
+
+including:
+
+```text
+migrations/001_init.sql
+migrations/002_shortcuts.sql
+```
+
+Therefore, for the normal application, **database creation and migration happen automatically when Kivi starts**.
+
+There is no separate database seed command in `package.json`.
+
+---
+
+# 9. Evaluation Environment
+
+The evaluation system uses:
+
+```text
+eval/.env
+```
+
+Create it from:
+
+```text
+eval/.env.example
+```
+
+On Windows:
+
+```cmd
+copy eval\.env.example eval\.env
+```
+
+Then configure:
+
+```env
+KIVI_DB_PATH=./eval/results/eval.db
+GROQ_API_KEY=your_groq_api_key_here
+```
+
+Replace the placeholder with the actual Groq API key.
+
+Do not commit:
+
+```text
+eval/.env
+```
+
+or any API keys to Git.
+
+---
+
+# 10. Evaluation Corpus
 
 The evaluation corpus is located at:
 
@@ -168,7 +268,90 @@ This file contains the interactions used to test Kivi's memory system.
 
 ---
 
-# 9. Rebuild SQLite for Evaluation
+# 11. Native Module Compatibility: Electron vs Evaluation Scripts
+
+`better-sqlite3` is a native Node.js module and must be compiled for the Node.js ABI of the runtime that loads it.
+
+This project uses two different runtimes:
+
+- `npm run dev` runs the application through **Electron**, which uses Electron's bundled Node.js runtime.
+- `npm run eval:*` runs the evaluation scripts through **Node.js/tsx**, which uses the system Node.js runtime.
+
+Because these runtimes can require different Node.js module ABIs, running:
+
+```bash
+npm rebuild better-sqlite3
+```
+
+may compile `better-sqlite3` for the system Node.js rather than Electron.
+
+The Electron application can then fail with an error such as:
+
+```text
+The module ... better_sqlite3.node was compiled against
+NODE_MODULE_VERSION 127.
+
+This version of Node.js requires
+NODE_MODULE_VERSION 130.
+```
+
+This is a **native-module ABI mismatch**, not a SQLite database or migration problem.
+
+## Rebuild for Electron
+
+Before running the Electron application, rebuild `better-sqlite3` specifically for Electron:
+
+```bash
+npx electron-rebuild -f -w better-sqlite3
+npm run dev
+```
+
+The project also runs this command automatically through the `postinstall` script after:
+
+```bash
+npm install
+```
+
+## Clean Rebuild
+
+If the mismatch persists, perform a clean installation.
+
+### Windows CMD
+
+```cmd
+rmdir /s /q node_modules
+del package-lock.json
+npm install
+npx electron-rebuild -f -w better-sqlite3
+npm run dev
+```
+
+### PowerShell
+
+```powershell
+Remove-Item -Recurse -Force node_modules
+Remove-Item -Force package-lock.json
+npm install
+npx electron-rebuild -f -w better-sqlite3
+npm run dev
+```
+
+**Do not delete the application SQLite database to fix this error.**
+
+The ABI mismatch occurs before SQLite can be opened.
+
+When switching between Electron development and evaluation environments, be aware that both use `better-sqlite3` but may require binaries built for different Node.js ABIs.
+
+If an evaluation command rebuilds the module for system Node.js, rebuild it for Electron again before launching Kivi:
+
+```bash
+npx electron-rebuild -f -w better-sqlite3
+npm run dev
+```
+
+---
+
+# 12. Rebuild SQLite for Evaluation
 
 If `better-sqlite3` causes native-module errors during evaluation, run:
 
@@ -182,10 +365,14 @@ which executes:
 npm rebuild better-sqlite3
 ```
 
-A successful rebuild should report:
+This rebuilds the module for the Node.js runtime used by the evaluation scripts.
 
-```text
-rebuilt dependencies successfully
+**Important:** this may make the binary incompatible with Electron.
+
+If Kivi subsequently reports an Electron ABI error, rebuild for Electron again:
+
+```bash
+npx electron-rebuild -f -w better-sqlite3
 ```
 
 If rebuilding fails and the project is inside OneDrive, pause OneDrive synchronization and retry.
@@ -212,7 +399,7 @@ C:\Users\<username>\OneDrive\Desktop\kivi
 
 ---
 
-# 10. Reset the Evaluation
+# 13. Reset the Evaluation
 
 Before starting a fresh evaluation:
 
@@ -226,7 +413,7 @@ Use this when you want to run the corpus from a clean state.
 
 ---
 
-# 11. Ingest the Evaluation Corpus
+# 14. Ingest the Evaluation Corpus
 
 Run:
 
@@ -242,7 +429,7 @@ Watch the first few records for errors before allowing the complete corpus to pr
 
 ---
 
-# 12. Generate the Memory Report
+# 15. Generate the Memory Report
 
 Generate the memory-state report:
 
@@ -260,7 +447,7 @@ The report summarizes the memories produced by the ingestion process.
 
 ---
 
-# 13. Run the Evaluation
+# 16. Run the Evaluation
 
 After ingestion and report generation:
 
@@ -278,7 +465,7 @@ eval/results/
 
 ---
 
-# 14. Recommended Full Evaluation Workflow
+# 17. Recommended Full Evaluation Workflow
 
 Whenever evaluating a new version of Kivi's memory system, use:
 
@@ -315,7 +502,31 @@ npm run eval:run
 
 ---
 
-# 15. Read the Memory State
+# 18. Importing Another Corpus
+
+To evaluate a different corpus:
+
+```bash
+npm run eval:reset
+npm run eval:ingest -- path/to/corpus.jsonl
+npm run eval:report
+npm run eval:run
+```
+
+For example:
+
+```bash
+npm run eval:reset
+npm run eval:ingest -- eval/corpus/my-corpus.jsonl
+npm run eval:report
+npm run eval:run
+```
+
+The corpus must use the format expected by the evaluation ingestion script.
+
+---
+
+# 19. Read the Memory State
 
 After ingestion/report generation, inspect:
 
@@ -341,7 +552,7 @@ This contains:
 
 ---
 
-# 16. Evaluate Memory Selection
+# 20. Evaluate Memory Selection
 
 The goal is not to turn every interaction into a memory.
 
@@ -351,9 +562,9 @@ For example:
 
 ```text
 501 interactions
-↓
+        ↓
 38 memories
-↓
+        ↓
 462 records produced no memory
 ```
 
@@ -375,7 +586,7 @@ Look for:
 
 ---
 
-# 17. Evaluate Question Answering
+# 21. Evaluate Question Answering
 
 After:
 
@@ -416,7 +627,7 @@ A memory system should be evaluated on both:
 
 ---
 
-# 18. Inspect Contradictions
+# 22. Inspect Contradictions
 
 The memory report may contain contradictions such as:
 
@@ -432,7 +643,7 @@ This is an important safety property of the memory system.
 
 ---
 
-# 19. Generate a New Corpus
+# 23. Generate a New Corpus
 
 If the project supports corpus generation:
 
@@ -446,19 +657,19 @@ This runs:
 node eval/corpus/generate.js
 ```
 
-Use this only when you intentionally need to generate/update the evaluation corpus.
+Use this only when you intentionally need to generate or update the evaluation corpus.
 
 ---
 
-# 20. Important npm Scripts
+# 24. Important npm Scripts
 
 | Command | Purpose |
 |---|---|
 | `npm run dev` | Start Kivi in development |
 | `npm run build` | Build the Electron application |
 | `npm run lint` | TypeScript check |
-| `npm install` | Install dependencies and rebuild Electron native modules |
-| `npm run eval:rebuild` | Rebuild `better-sqlite3` |
+| `npm install` | Install dependencies and run Electron native-module rebuild |
+| `npm run eval:rebuild` | Rebuild `better-sqlite3` for the evaluation Node.js runtime |
 | `npm run eval:reset` | Reset evaluation database/state |
 | `npm run eval:ingest -- eval/corpus/corpus.jsonl` | Ingest evaluation corpus |
 | `npm run eval:report` | Generate memory-state report |
@@ -467,12 +678,13 @@ Use this only when you intentionally need to generate/update the evaluation corp
 
 ---
 
-# 21. Quick Start — Application
+# 25. Quick Start — Application
 
 For normal development:
 
 ```bash
 npm install
+npx electron-rebuild -f -w better-sqlite3
 npm run dev
 ```
 
@@ -480,7 +692,7 @@ Kivi should launch as an Electron desktop application.
 
 ---
 
-# 22. Quick Start — Evaluation
+# 26. Quick Start — Evaluation
 
 First configure:
 
@@ -518,7 +730,7 @@ eval/results/run-*.summary.md
 
 ---
 
-# 23. Troubleshooting
+# 27. Troubleshooting
 
 ## `KIVI_DB_PATH is not set`
 
@@ -554,7 +766,49 @@ GROQ_API_KEY=...
 
 contains a valid API key.
 
+For the Electron application, remember that the main app does not automatically load `.env`; the variable must be present in the environment of the process launching Electron.
+
 Never put the API key directly into source code.
+
+---
+
+## `better-sqlite3` ABI / `NODE_MODULE_VERSION` errors
+
+If Electron reports an error such as:
+
+```text
+was compiled against a different Node.js version
+```
+
+or:
+
+```text
+NODE_MODULE_VERSION 127
+```
+
+while Electron requires another version, rebuild the native module for Electron:
+
+```bash
+npx electron-rebuild -f -w better-sqlite3
+```
+
+Then:
+
+```bash
+npm run dev
+```
+
+If the error persists, perform a clean dependency reinstall:
+
+```cmd
+rmdir /s /q node_modules
+del package-lock.json
+npm install
+npx electron-rebuild -f -w better-sqlite3
+npm run dev
+```
+
+Do **not** delete the SQLite database.
 
 ---
 
@@ -586,26 +840,6 @@ The package script is:
 
 ---
 
-## `better-sqlite3` errors
-
-First try:
-
-```bash
-npm run eval:rebuild
-```
-
-If that fails:
-
-```bash
-npm rebuild better-sqlite3
-```
-
-If the project is inside OneDrive, pause synchronization and retry.
-
-If the problem continues, move the project outside OneDrive.
-
----
-
 ## Electron does not start
 
 Run:
@@ -626,7 +860,7 @@ dist-electron/main/index.js
 
 ---
 
-# 24. Recommended Development Cycle
+# 28. Recommended Development Cycle
 
 When changing Kivi's memory system:
 
@@ -669,7 +903,7 @@ npm run eval:run
 
 ---
 
-# 25. Git / Secrets
+# 29. Git / Secrets
 
 Do not commit:
 
@@ -691,7 +925,46 @@ Use `.gitignore` to prevent accidental commits of secrets and local evaluation d
 
 ---
 
-# 26. Evaluation Goal
+# 30. Exact Final Commit SHA
+
+To identify the exact Git commit being run or submitted:
+
+```bash
+git rev-parse HEAD
+```
+
+This returns the full commit SHA.
+
+To inspect the latest commit:
+
+```bash
+git log -1
+```
+
+To get a short SHA:
+
+```bash
+git rev-parse --short HEAD
+```
+
+Before recording the final SHA, check whether there are uncommitted changes:
+
+```bash
+git status
+git rev-parse HEAD
+```
+
+If `git status` reports modified or untracked files, those changes are not included in the current commit SHA.
+
+For a reproducible submission, record the full SHA returned by:
+
+```bash
+git rev-parse HEAD
+```
+
+---
+
+# 31. Evaluation Goal
 
 Kivi's memory system should:
 
@@ -712,10 +985,16 @@ The objective is:
 
 ```text
 High-quality memory
+
         +
+
 Accurate retrieval
+
         +
+
 Correct abstention
+
         +
+
 Low unnecessary storage
 ```
