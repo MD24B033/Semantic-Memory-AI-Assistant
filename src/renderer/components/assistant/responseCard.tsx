@@ -1,10 +1,10 @@
-import type { HeyKiviResponse } from '../../../shared/types';
+import type { AssistantResponse } from '../../../shared/types';
 import * as Collapsible from '@radix-ui/react-collapsible';
 import { ChevronDown, CircleDashed } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 
 interface Props {
-  response: HeyKiviResponse | null;
+  response: AssistantResponse | null;
   pending: boolean;
 }
 

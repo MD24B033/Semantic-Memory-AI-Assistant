@@ -32,7 +32,7 @@ export function resetMemories(): void {
   })();
 }
 
-/** Removes every memory and every interaction (dictations + hey kivi exchanges). */
+/** Removes every memory and every interaction (dictations + ask memory exchanges). */
 export function resetMemoriesAndInteractions(): void {
   const db = getDb();
   db.transaction(() => {
@@ -69,8 +69,8 @@ export async function exportAllData(): Promise<ExportResult> {
   }
 
   const { canceled, filePath } = await dialog.showSaveDialog({
-    title: 'export kivi data',
-    defaultPath: `kivi-export-${new Date().toISOString().slice(0, 10)}.json`,
+    title: 'export assistant data',
+    defaultPath: `semantic-memory-export-${new Date().toISOString().slice(0, 10)}.json`,
     filters: [{ name: 'JSON', extensions: ['json'] }],
   });
 

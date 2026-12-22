@@ -1,6 +1,6 @@
 // Small, eval-only DB reads. Kept separate from src/main/settings so this
 // harness stays a pure consumer of the pipeline modules — see the header of
-// each eval script and eval/README.md for the import-direction rule.
+// each eval script and README.md for the import-direction rule.
 
 import type Database from 'better-sqlite3';
 

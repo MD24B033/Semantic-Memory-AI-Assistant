@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { kivi } from '../lib/ipc';
+import { semanticMemory } from '../lib/ipc';
 import type {
   MemoryType,
   MemoryUseCase,
@@ -35,8 +35,8 @@ export default function MemoryView() {
     setError(null);
     try {
       const [mems, pendingList] = await Promise.all([
-        kivi.listMemories(),
-        kivi.listPendingResolutions(),
+        semanticMemory.listMemories(),
+        semanticMemory.listPendingResolutions(),
       ]);
       setMemories(mems);
       setPending(pendingList);
@@ -73,7 +73,7 @@ export default function MemoryView() {
   async function addMemory(input: { content: string; subject: string | null; useCase: MemoryUseCase }) {
     if (!activeType || activeType === 'episode') return;
     try {
-      await kivi.createMemory({ type: activeType, ...input });
+      await semanticMemory.createMemory({ type: activeType, ...input });
       await load();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'could not add');
@@ -82,7 +82,7 @@ export default function MemoryView() {
 
   async function saveMemory(id: string, content: string) {
     try {
-      await kivi.updateMemory(id, content);
+      await semanticMemory.updateMemory(id, content);
       await load();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'could not save');
@@ -91,7 +91,7 @@ export default function MemoryView() {
 
   async function forgetMemory(id: string) {
     try {
-      await kivi.deleteMemory(id);
+      await semanticMemory.deleteMemory(id);
       await load();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'could not forget');
@@ -100,7 +100,7 @@ export default function MemoryView() {
 
   async function keepPending(id: string) {
     try {
-      await kivi.keepPendingMemory(id);
+      await semanticMemory.keepPendingMemory(id);
       await load();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'could not save that decision');
@@ -109,7 +109,7 @@ export default function MemoryView() {
 
   async function replacePending(id: string) {
     try {
-      await kivi.replacePendingMemory(id);
+      await semanticMemory.replacePendingMemory(id);
       await load();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'could not save that decision');
@@ -118,7 +118,7 @@ export default function MemoryView() {
 
   async function dismissPending(id: string) {
     try {
-      await kivi.dismissPendingCandidate(id);
+      await semanticMemory.dismissPendingCandidate(id);
       await load();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'could not save that decision');
@@ -130,7 +130,7 @@ export default function MemoryView() {
       <header className="mb-8 max-w-2xl">
         <p className="text-xs text-ink-faint">memory</p>
         <h1 className="mt-2 text-[28px] font-normal leading-tight tracking-[-0.035em] text-ink">
-          what kivi remembers.
+          what the assistant remembers.
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-ink-dim">
           each memory keeps a route back to the words that made it. follow the thread whenever you
@@ -142,7 +142,7 @@ export default function MemoryView() {
 
       {error && (
         <p role="alert" className="mt-5 border-l-2 border-danger pl-3 text-sm text-danger">
-          kivi couldn&apos;t open this part of your memory. {error}
+          the assistant couldn&apos;t open this part of your memory. {error}
         </p>
       )}
       {loading && <p className="mt-6 min-h-5 text-sm text-ink-faint">finding the thread…</p>}

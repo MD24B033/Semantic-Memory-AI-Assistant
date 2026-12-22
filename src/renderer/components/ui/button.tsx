@@ -8,7 +8,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-accent px-3 py-2 text-[var(--kivi-accent-foreground)] hover:bg-[#baf360]',
+        primary: 'bg-accent px-3 py-2 text-[var(--semantic-memory-accent-foreground)] hover:bg-[#baf360]',
         quiet: 'px-1 py-1 text-ink-dim hover:text-ink',
         outline: 'border border-border-strong px-3 py-2 text-ink hover:border-accent hover:text-accent',
         danger: 'px-1 py-1 text-ink-dim hover:text-danger',

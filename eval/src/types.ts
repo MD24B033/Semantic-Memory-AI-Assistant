@@ -1,5 +1,5 @@
 // Types specific to the eval harness. Nothing in src/ imports from here —
-// see eval/README.md for the dependency direction.
+// see README.md for the dependency direction.
 
 /**
  * One line of a corpus JSONL file. Only raw_asr and occurred_at are
@@ -24,15 +24,15 @@ export interface CorpusRecord {
 export type QuestionCaseKind = 'single-source' | 'distributed' | 'absent-from-history';
 
 /**
- * One row of eval/cases/questions.json. See that file and eval/README.md
+ * One row of eval/cases/questions.json. See that file and README.md
  * for the full documented shape and worked examples.
  */
 export interface QuestionCase {
   /** short, stable, human-assigned id — shows up in every report referencing this case */
   id: string;
-  /** the question asked of hey kivi, verbatim */
+  /** the question asked of ask memory, verbatim */
   question: string;
-  /** which mock app hey kivi is asked from; defaults to 'eval' */
+  /** which mock app ask memory is asked from; defaults to 'eval' */
   app_context?: string;
   kind: QuestionCaseKind;
   /**

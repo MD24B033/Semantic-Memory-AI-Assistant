@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { kivi } from '../lib/ipc';
+import { semanticMemory } from '../lib/ipc';
 import type { AppContext, Interaction } from '../../shared/types';
 import TranscriptBox from '../components/dictation/transcriptInput';
 import FormattedResult from '../components/dictation/formattedResult';
@@ -22,7 +22,7 @@ export default function DictationView({ appContext, onSubmitted }: DictationView
     setBusy(true);
     setError(null);
     try {
-      const interaction = await kivi.submitTranscript(text, appContext);
+      const interaction = await semanticMemory.submitTranscript(text, appContext);
       setResult(interaction);
       setDraft('');
       setHistoryRefresh((n) => n + 1);
@@ -40,7 +40,7 @@ export default function DictationView({ appContext, onSubmitted }: DictationView
         <p className="text-xs text-ink-faint">dictation</p>
         <h1 className="mt-2 text-[28px] font-normal leading-tight tracking-[-0.035em] text-ink">say it your way.</h1>
         <p className="mt-2 text-sm leading-relaxed text-ink-dim">
-          kivi will shape the thought for {appContext} while keeping the meaning close.
+          the assistant will shape the thought for {appContext} while keeping the meaning close.
         </p>
       </header>
 
@@ -54,7 +54,7 @@ export default function DictationView({ appContext, onSubmitted }: DictationView
 
       {error && (
         <p role="alert" className="mt-4 border-l-2 border-danger pl-3 text-sm text-danger">
-          kivi couldn’t format that just now. {error}
+          the assistant couldn’t format that just now. {error}
         </p>
       )}
 

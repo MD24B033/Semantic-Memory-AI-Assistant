@@ -3,15 +3,15 @@
 
 import { contextBridge, ipcRenderer } from 'electron';
 import { IPC_CHANNELS } from '../shared/types';
-import type { AppContext, KiviBridge, NewMemoryInput } from '../shared/types';
+import type { AppContext, SemanticMemoryBridge, NewMemoryInput } from '../shared/types';
 
-const kivi: KiviBridge = {
+const semanticMemory: SemanticMemoryBridge = {
   startDictation: () => ipcRenderer.invoke(IPC_CHANNELS.startDictation),
   stopDictation: () => ipcRenderer.invoke(IPC_CHANNELS.stopDictation),
   submitTranscript: (rawText: string, appContext: AppContext) =>
     ipcRenderer.invoke(IPC_CHANNELS.submitTranscript, rawText, appContext),
-  askHeyKivi: (request: string, appContext: AppContext) =>
-    ipcRenderer.invoke(IPC_CHANNELS.askHeyKivi, request, appContext),
+  askAssistant: (request: string, appContext: AppContext) =>
+    ipcRenderer.invoke(IPC_CHANNELS.askAssistant, request, appContext),
   getActiveApp: () => ipcRenderer.invoke(IPC_CHANNELS.getActiveApp),
   setActiveApp: (appContext: AppContext) => ipcRenderer.invoke(IPC_CHANNELS.setActiveApp, appContext),
   listInteractions: () => ipcRenderer.invoke(IPC_CHANNELS.listInteractions),
@@ -56,4 +56,4 @@ const kivi: KiviBridge = {
     ipcRenderer.invoke(IPC_CHANNELS.dismissPendingCandidate, id),
 };
 
-contextBridge.exposeInMainWorld('kivi', kivi);
+contextBridge.exposeInMainWorld('semanticMemory', semanticMemory);

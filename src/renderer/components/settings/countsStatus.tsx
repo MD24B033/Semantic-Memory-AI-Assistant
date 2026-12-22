@@ -18,7 +18,7 @@ export default function CountsStatus({ counts }: Props) {
   return (
     <div>
       <p className="text-sm text-ink">
-        {formatCount(counts.interactions)} dictations and hey kivi exchanges kept
+        {formatCount(counts.interactions)} dictations and ask memory exchanges kept
       </p>
       <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-ink-dim">
         {TYPES.map((type) => (

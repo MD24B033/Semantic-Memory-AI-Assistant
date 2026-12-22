@@ -14,6 +14,6 @@ CREATE TABLE IF NOT EXISTS pending_resolutions (
 
 CREATE INDEX IF NOT EXISTS idx_pending_resolutions_status ON pending_resolutions (status);
 
--- extraction no longer supersedes automatically (see Part A), so this bucket
+-- extraction no longer supersedes automatically, so this bucket
 -- is now "contradictions left pending" rather than "memories superseded".
 ALTER TABLE extraction_runs RENAME COLUMN superseded_count TO pending_count;

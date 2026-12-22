@@ -18,7 +18,7 @@ export default function AskInput({ appContext, request, onRequestChange, onAsk, 
       <textarea
         value={request}
         onChange={(e) => onRequestChange(e.target.value)}
-        placeholder="ask kivi something…"
+        placeholder="ask memorydraft something…"
         rows={3}
         className="w-full resize-none border-b border-border bg-transparent px-0 py-2 text-[16px] leading-7 text-ink outline-none placeholder:text-ink-faint focus:border-accent"
       />
@@ -32,7 +32,7 @@ export default function AskInput({ appContext, request, onRequestChange, onAsk, 
           className="px-3 py-2"
         >
           <Sparkles aria-hidden="true" size={13} />
-          {pending ? 'asking…' : 'ask kivi'}
+          {pending ? 'asking…' : 'ask memorydraft'}
         </Button>
       </div>
     </section>

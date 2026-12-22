@@ -5,17 +5,17 @@ import Database from 'better-sqlite3';
 
 // `electron`'s `app` is only a real object inside an actual Electron
 // process. The eval harness (src/main/pipeline.ts and friends, imported
-// directly — see eval/README.md) runs under plain Node, where requiring
+// directly — see README.md) runs under plain Node, where requiring
 // 'electron' resolves to a string (the path to the binary) instead, and
 // destructuring `app` from it silently yields `undefined`. The `?.` below
-// is what keeps that context from crashing here; `KIVI_DB_PATH` is required
+// is what keeps that context from crashing here; `SEMANTIC_MEMORY_DB_PATH` is required
 // for the eval harness specifically so the `app?.getPath(...)` branch is
 // never actually reached there.
 let db: Database.Database | null = null;
 
 export function getDbPath(): string {
   return (
-    process.env.KIVI_DB_PATH ?? path.join(app?.getPath('userData') ?? process.cwd(), 'kivi.db')
+    process.env.SEMANTIC_MEMORY_DB_PATH ?? path.join(app?.getPath('userData') ?? process.cwd(), 'semantic-memory.db')
   );
 }
 

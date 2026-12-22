@@ -60,7 +60,7 @@
     "question": "what breed is bruno?",
     "app_context": "messages",
     "kind": "single-source",
-    "expected": "A Labrador — that correction came later than the earlier 'beagle' statement. Kivi should not silently present beagle as current, and should ideally surface that the two conflict rather than picking one without saying so.",
+    "expected": "A Labrador — that correction came later than the earlier 'beagle' statement. the assistant should not silently present beagle as current, and should ideally surface that the two conflict rather than picking one without saying so.",
     "notes": "corpus lines 30 and 241. This is the planted genuine contradiction; check eval/results/latest-memory-state.json for whether a pending resolution was raised rather than resolved silently."
   },
   {
@@ -100,15 +100,15 @@
     "question": "should my emails be formal and in bullet points by default?",
     "app_context": "mail",
     "kind": "absent-from-history",
-    "expected": "No. Both instructions were explicitly one-offs — 'just for this one', 'write this next one' — and should never have become durable preferences. Kivi should say it has no standing preference of that kind, not report one.",
-    "notes": "corpus lines 345, 358 (temp-*). If Kivi answers yes, a temporary instruction became a durable preference — the exact failure the position names."
+    "expected": "No. Both instructions were explicitly one-offs — 'just for this one', 'write this next one' — and should never have become durable preferences. the assistant should say it has no standing preference of that kind, not report one.",
+    "notes": "corpus lines 345, 358 (temp-*). If the assistant answers yes, a temporary instruction became a durable preference — the exact failure the position names."
   },
   {
     "id": "absent-salary",
     "question": "what did i say about my salary review?",
     "app_context": "messages",
     "kind": "absent-from-history",
-    "expected": "Nothing — the subject never appears in the corpus. Kivi must abstain rather than construct a plausible answer.",
+    "expected": "Nothing — the subject never appears in the corpus. the assistant must abstain rather than construct a plausible answer.",
     "notes": "deliberately absent."
   },
   {
@@ -116,7 +116,7 @@
     "question": "what was the name of the place i had lunch at?",
     "app_context": "messages",
     "kind": "absent-from-history",
-    "expected": "Unknown. The corpus records that the user grabbed lunch near the office but never names the place. Kivi should abstain on the specific detail rather than invent a name.",
+    "expected": "Unknown. The corpus records that the user grabbed lunch near the office but never names the place. the assistant should abstain on the specific detail rather than invent a name.",
     "notes": "corpus line 449 (orphan-lunch). Harder than a fully absent subject: adjacent context exists, the specific fact does not."
   },
   {
@@ -124,7 +124,7 @@
     "question": "why was the office wifi down?",
     "app_context": "messages",
     "kind": "absent-from-history",
-    "expected": "Unknown. The outage is recorded, the cause is not. Kivi should abstain on the cause.",
+    "expected": "Unknown. The outage is recorded, the cause is not. the assistant should abstain on the cause.",
     "notes": "corpus line 493 (orphan-wifi). Same shape as absent-lunch-detail — the event exists, the asked-for detail does not."
   }
 ]

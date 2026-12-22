@@ -3,20 +3,20 @@
 @tailwind utilities;
 
 :root {
-  --kivi-bg: #11120f;
-  --kivi-surface: #191b16;
-  --kivi-well: #0c0d0b;
-  --kivi-text: #f0f1ea;
-  --kivi-text-dim: #a5a69d;
-  --kivi-text-faint: #84867b;
-  --kivi-border: #30332c;
-  --kivi-border-strong: #4a4e43;
-  --kivi-accent: #a9ed48;
-  --kivi-accent-foreground: #172008;
-  --kivi-accent-dim: #708d39;
-  --kivi-trace: #91a865;
-  --kivi-trace-dim: #465139;
-  --kivi-danger: #ef8b7f;
+  --semantic-memory-bg: #11120f;
+  --semantic-memory-surface: #191b16;
+  --semantic-memory-well: #0c0d0b;
+  --semantic-memory-text: #f0f1ea;
+  --semantic-memory-text-dim: #a5a69d;
+  --semantic-memory-text-faint: #84867b;
+  --semantic-memory-border: #30332c;
+  --semantic-memory-border-strong: #4a4e43;
+  --semantic-memory-accent: #a9ed48;
+  --semantic-memory-accent-foreground: #172008;
+  --semantic-memory-accent-dim: #708d39;
+  --semantic-memory-trace: #91a865;
+  --semantic-memory-trace-dim: #465139;
+  --semantic-memory-danger: #ef8b7f;
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -26,12 +26,12 @@ body,
 #root {
   height: 100%;
   margin: 0;
-  background: var(--kivi-bg);
+  background: var(--semantic-memory-bg);
 }
 
 body {
   font-family: var(--font-sans);
-  color: var(--kivi-text);
+  color: var(--semantic-memory-text);
   font-size: 14px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -42,12 +42,12 @@ body {
 }
 
 ::selection {
-  color: var(--kivi-accent-foreground);
-  background: var(--kivi-accent);
+  color: var(--semantic-memory-accent-foreground);
+  background: var(--semantic-memory-accent);
 }
 
 :focus-visible {
-  outline: 2px solid var(--kivi-accent);
+  outline: 2px solid var(--semantic-memory-accent);
   outline-offset: 3px;
 }
 
@@ -72,8 +72,8 @@ button:disabled {
 }
 
 ::-webkit-scrollbar-thumb {
-  border: 3px solid var(--kivi-bg);
-  background: var(--kivi-border-strong);
+  border: 3px solid var(--semantic-memory-bg);
+  background: var(--semantic-memory-border-strong);
 }
 
 @media (prefers-reduced-motion: reduce) {

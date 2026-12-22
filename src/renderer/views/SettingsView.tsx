@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { kivi } from '../lib/ipc';
+import { semanticMemory } from '../lib/ipc';
 import type { SettingsStatus } from '../../shared/types';
 import ModelStatus from '../components/settings/modelStatus';
 import DatabaseStatus from '../components/settings/databaseStatus';
@@ -30,7 +30,7 @@ export default function SettingsView() {
     setLoading(true);
     setError(null);
     try {
-      setStatus(await kivi.getSettingsStatus());
+      setStatus(await semanticMemory.getSettingsStatus());
     } catch (e) {
       setError(e instanceof Error ? e.message : 'could not load settings');
     } finally {
@@ -43,28 +43,28 @@ export default function SettingsView() {
   }, [load]);
 
   async function savePatternThreshold(value: number) {
-    await kivi.setPatternThreshold(value);
+    await semanticMemory.setPatternThreshold(value);
     await load();
   }
 
   async function toggleExtraction(enabled: boolean) {
-    await kivi.setExtractionEnabled(enabled);
+    await semanticMemory.setExtractionEnabled(enabled);
     await load();
   }
 
   async function handleResetMemories() {
-    await kivi.resetMemories();
+    await semanticMemory.resetMemories();
     await load();
   }
 
   async function handleResetMemoriesAndInteractions() {
-    await kivi.resetMemoriesAndInteractions();
+    await semanticMemory.resetMemoriesAndInteractions();
     await load();
   }
 
   async function handleResetDatabase() {
-    await kivi.resetDatabase();
-    // kivi restarts itself after this — there's nothing left here to refresh.
+    await semanticMemory.resetDatabase();
+    // the assistant restarts itself after this — there's nothing left here to refresh.
   }
 
   return (
@@ -72,7 +72,7 @@ export default function SettingsView() {
       <header className="mb-8 max-w-xl">
         <p className="text-xs text-ink-faint">settings</p>
         <h1 className="mt-2 text-[28px] font-normal leading-tight tracking-[-0.035em] text-ink">
-          how kivi is set up.
+          how the assistant is set up.
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-ink-dim">
           what&apos;s stored, what&apos;s running, and the few things worth changing.
@@ -81,7 +81,7 @@ export default function SettingsView() {
 
       {error && (
         <p role="alert" className="mb-6 border-l-2 border-danger pl-3 text-sm text-danger">
-          kivi couldn&apos;t open settings. {error}
+          the assistant couldn&apos;t open settings. {error}
         </p>
       )}
       {loading && <p className="text-sm text-ink-faint">reading how things stand…</p>}
@@ -122,7 +122,7 @@ export default function SettingsView() {
           </Section>
 
           <Section title="export">
-            <ExportAction onExport={() => kivi.exportData()} />
+            <ExportAction onExport={() => semanticMemory.exportData()} />
           </Section>
 
           <section className="py-7">

@@ -1,21 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import MockAppsPanel from './components/MockAppsPanel';
 import DictationView from './views/DictationView';
-import HeyKiviView from './views/HeyKiviView';
+import AssistantView from './views/AssistantView';
 import MemoryView from './views/MemoryView';
 import StylesView from './views/StylesView';
 import DictionaryView from './views/DictionaryView';
 import ShortcutsView from './views/ShortcutsView';
 import SettingsView from './views/SettingsView';
-import { kivi } from './lib/ipc';
+import { semanticMemory } from './lib/ipc';
 import type { AppContext } from '../shared/types';
 
-type Tab = 'dictation' | 'hey kivi' | 'memory' | 'styles' | 'dictionary' | 'shortcuts' | 'settings';
-const TABS: Tab[] = ['dictation', 'hey kivi', 'memory', 'styles', 'dictionary', 'shortcuts', 'settings'];
+type Tab = 'dictation' | 'ask memory' | 'memory' | 'styles' | 'dictionary' | 'shortcuts' | 'settings';
+const TABS: Tab[] = ['dictation', 'ask memory', 'memory', 'styles', 'dictionary', 'shortcuts', 'settings'];
 
 const NAVIGATION: Array<{ id: Tab; hint: string }> = [
   { id: 'dictation', hint: 'shape what you say' },
-  { id: 'hey kivi', hint: 'ask from your history' },
+  { id: 'ask memory', hint: 'ask from your history' },
   { id: 'memory', hint: 'see what stays' },
   { id: 'styles', hint: 'sound right everywhere' },
   { id: 'dictionary', hint: 'keep words exact' },
@@ -30,12 +30,12 @@ export default function App() {
   const mainRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    kivi.getActiveApp().then(setAppContext);
+    semanticMemory.getActiveApp().then(setAppContext);
   }, []);
 
   async function handleSelectApp(app: AppContext) {
     setAppContext(app);
-    await kivi.setActiveApp(app);
+    await semanticMemory.setActiveApp(app);
   }
 
   function handleSelectTab(nextTab: Tab) {
@@ -47,7 +47,7 @@ export default function App() {
     <div className="flex h-screen w-screen overflow-hidden bg-bg text-ink">
       <aside className="flex w-[358px] shrink-0 flex-col border-r border-border bg-well">
         <div className="border-b border-border px-5 py-4">
-          <p className="text-[15px] tracking-[-0.02em] text-ink">kivi, made for you</p>
+          <p className="text-[15px] tracking-[-0.02em] text-ink">Semantic Memory AI Assistant</p>
           <p className="mt-1 text-xs text-ink-faint">your words, where they need to go</p>
         </div>
         <MockAppsPanel
@@ -58,7 +58,7 @@ export default function App() {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <nav aria-label="kivi workspace" className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-border px-5">
+        <nav aria-label="Semantic Memory AI Assistant workspace" className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-border px-5">
           {NAVIGATION.map(({ id, hint }) => (
             <button
               key={id}
@@ -84,7 +84,7 @@ export default function App() {
               onSubmitted={() => setMockAppsRefresh((n) => n + 1)}
             />
           )}
-          {tab === 'hey kivi' && <HeyKiviView appContext={appContext} />}
+          {tab === 'ask memory' && <AssistantView appContext={appContext} />}
           {tab === 'memory' && <MemoryView />}
           {tab === 'styles' && <StylesView />}
           {tab === 'dictionary' && <DictionaryView />}

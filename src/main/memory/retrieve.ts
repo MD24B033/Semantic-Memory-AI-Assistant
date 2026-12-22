@@ -1,4 +1,4 @@
-// Selects what Hey Kivi has to work with when answering a request in a given
+// Selects what Semantic Memory AI Assistant has to work with when answering a request in a given
 // app: memories scoped to that app (plus global ones), a few recent
 // episodes, and recent dictations in that app for continuity.
 

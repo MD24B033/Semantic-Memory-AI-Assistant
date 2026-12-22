@@ -3,7 +3,7 @@
 /** Identifier of the app being dictated into (e.g. 'messages', 'mail'). Stored as-is in the DB. */
 export type AppContext = string;
 
-export type InteractionMode = 'dictation' | 'hey_kivi';
+export type InteractionMode = 'dictation' | 'assistant';
 
 export interface Interaction {
   id: string;
@@ -37,7 +37,7 @@ export interface Memory {
   updatedAt: string;
 }
 
-/** A memory plus the interactions it was derived from, for "why kivi knows this" UI. */
+/** A memory plus the interactions it was derived from, for "why semanticMemory knows this" UI. */
 export interface MemoryWithProvenance extends Memory {
   sources: Array<{
     id: string;
@@ -55,7 +55,7 @@ export interface NewMemoryInput {
   useCase?: MemoryUseCase;
 }
 
-export interface HeyKiviResponse {
+export interface AssistantResponse {
   text: string;
   usedMemories: string[];
   abstained: boolean;
@@ -155,13 +155,13 @@ export interface ExportResult {
 }
 
 /**
- * Surface exposed on `window.kivi` by the preload script.
+ * Surface exposed on `window.semanticMemory` by the preload script.
  */
-export interface KiviBridge {
+export interface SemanticMemoryBridge {
   startDictation: () => Promise<void>;
   stopDictation: () => Promise<void>;
   submitTranscript: (rawText: string, appContext: AppContext) => Promise<Interaction>;
-  askHeyKivi: (request: string, appContext: AppContext) => Promise<HeyKiviResponse>;
+  askAssistant: (request: string, appContext: AppContext) => Promise<AssistantResponse>;
   getActiveApp: () => Promise<AppContext>;
   setActiveApp: (appContext: AppContext) => Promise<void>;
   listInteractions: () => Promise<Interaction[]>;
@@ -199,42 +199,42 @@ export interface KiviBridge {
 }
 
 export const IPC_CHANNELS = {
-  startDictation: 'kivi:startDictation',
-  stopDictation: 'kivi:stopDictation',
-  submitTranscript: 'kivi:submitTranscript',
-  askHeyKivi: 'kivi:askHeyKivi',
-  getActiveApp: 'kivi:getActiveApp',
-  setActiveApp: 'kivi:setActiveApp',
-  listInteractions: 'kivi:listInteractions',
-  listMemories: 'kivi:listMemories',
-  listEpisodes: 'kivi:listEpisodes',
-  createMemory: 'kivi:createMemory',
-  updateMemory: 'kivi:updateMemory',
-  deleteMemory: 'kivi:deleteMemory',
+  startDictation: 'semanticMemory:startDictation',
+  stopDictation: 'semanticMemory:stopDictation',
+  submitTranscript: 'semanticMemory:submitTranscript',
+  askAssistant: 'semanticMemory:askAssistant',
+  getActiveApp: 'semanticMemory:getActiveApp',
+  setActiveApp: 'semanticMemory:setActiveApp',
+  listInteractions: 'semanticMemory:listInteractions',
+  listMemories: 'semanticMemory:listMemories',
+  listEpisodes: 'semanticMemory:listEpisodes',
+  createMemory: 'semanticMemory:createMemory',
+  updateMemory: 'semanticMemory:updateMemory',
+  deleteMemory: 'semanticMemory:deleteMemory',
 
-  listStyles: 'kivi:listStyles',
-  upsertStyle: 'kivi:upsertStyle',
-  deleteStyle: 'kivi:deleteStyle',
+  listStyles: 'semanticMemory:listStyles',
+  upsertStyle: 'semanticMemory:upsertStyle',
+  deleteStyle: 'semanticMemory:deleteStyle',
 
-  listDictionary: 'kivi:listDictionary',
-  upsertDictionaryEntry: 'kivi:upsertDictionaryEntry',
-  deleteDictionaryEntry: 'kivi:deleteDictionaryEntry',
+  listDictionary: 'semanticMemory:listDictionary',
+  upsertDictionaryEntry: 'semanticMemory:upsertDictionaryEntry',
+  deleteDictionaryEntry: 'semanticMemory:deleteDictionaryEntry',
 
-  listShortcuts: 'kivi:listShortcuts',
-  upsertShortcut: 'kivi:upsertShortcut',
-  deleteShortcut: 'kivi:deleteShortcut',
+  listShortcuts: 'semanticMemory:listShortcuts',
+  upsertShortcut: 'semanticMemory:upsertShortcut',
+  deleteShortcut: 'semanticMemory:deleteShortcut',
 
-  getSettingsStatus: 'kivi:getSettingsStatus',
-  setPatternThreshold: 'kivi:setPatternThreshold',
-  setExtractionEnabled: 'kivi:setExtractionEnabled',
-  exportData: 'kivi:exportData',
-  resetMemories: 'kivi:resetMemories',
-  resetMemoriesAndInteractions: 'kivi:resetMemoriesAndInteractions',
-  resetDatabase: 'kivi:resetDatabase',
+  getSettingsStatus: 'semanticMemory:getSettingsStatus',
+  setPatternThreshold: 'semanticMemory:setPatternThreshold',
+  setExtractionEnabled: 'semanticMemory:setExtractionEnabled',
+  exportData: 'semanticMemory:exportData',
+  resetMemories: 'semanticMemory:resetMemories',
+  resetMemoriesAndInteractions: 'semanticMemory:resetMemoriesAndInteractions',
+  resetDatabase: 'semanticMemory:resetDatabase',
 
-  listPendingResolutions: 'kivi:listPendingResolutions',
-  countPendingResolutions: 'kivi:countPendingResolutions',
-  keepPendingMemory: 'kivi:keepPendingMemory',
-  replacePendingMemory: 'kivi:replacePendingMemory',
-  dismissPendingCandidate: 'kivi:dismissPendingCandidate',
+  listPendingResolutions: 'semanticMemory:listPendingResolutions',
+  countPendingResolutions: 'semanticMemory:countPendingResolutions',
+  keepPendingMemory: 'semanticMemory:keepPendingMemory',
+  replacePendingMemory: 'semanticMemory:replacePendingMemory',
+  dismissPendingCandidate: 'semanticMemory:dismissPendingCandidate',
 } as const;

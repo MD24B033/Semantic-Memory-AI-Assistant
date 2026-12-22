@@ -64,22 +64,22 @@ export default function ResetSection({
     <div>
       <ConfirmRow
         title="clear memories"
-        description="removes everything kivi has learned — preferences, facts, skills, and episodes."
-        consequence="your dictations, hey kivi exchanges, styles, dictionary, and shortcuts all stay. only what kivi remembered about you is gone."
+        description="removes everything the assistant has learned — preferences, facts, skills, and episodes."
+        consequence="your dictations, ask memory exchanges, styles, dictionary, and shortcuts all stay. only what the assistant remembered about you is gone."
         confirmLabel="yes, clear memories"
         onConfirm={onResetMemories}
       />
       <ConfirmRow
         title="clear memories and history"
-        description="removes everything kivi has learned, plus every dictation and hey kivi exchange."
-        consequence="styles, dictionary, and shortcuts stay. everything kivi remembers and everything you've said to it is gone."
+        description="removes everything the assistant has learned, plus every dictation and ask memory exchange."
+        consequence="styles, dictionary, and shortcuts stay. everything the assistant remembers and everything you've said to it is gone."
         confirmLabel="yes, clear memories and history"
         onConfirm={onResetMemoriesAndInteractions}
       />
       <ConfirmRow
         title="reset everything"
         description="deletes the database file outright and starts fresh."
-        consequence="memories, dictations, styles, dictionary, shortcuts — all of it. kivi will restart once this is done."
+        consequence="memories, dictations, styles, dictionary, shortcuts — all of it. the assistant will restart once this is done."
         confirmLabel="yes, reset everything"
         onConfirm={onResetDatabase}
       />

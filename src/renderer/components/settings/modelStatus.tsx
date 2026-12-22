@@ -20,7 +20,7 @@ export default function ModelStatus({ name, apiKeyPresent }: Props) {
         ) : (
           <>
             <CircleAlert aria-hidden="true" size={13} className="text-danger" />
-            no api key is set — kivi can&apos;t format, extract, or answer until one is
+            no api key is set — the assistant can&apos;t format, extract, or answer until one is
           </>
         )}
       </p>

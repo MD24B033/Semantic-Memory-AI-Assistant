@@ -1,6 +1,6 @@
-// Runs the question cases against Hey Kivi and writes a full evaluation
+// Runs the question cases against Semantic Memory AI Assistant and writes a full evaluation
 // report — per-case evidence plus an honest, whole-run summary. See
-// eval/README.md. Run via:
+// README.md. Run via:
 //   npm run eval:run [-- path/to/cases.json]
 // Defaults to eval/cases/questions.json.
 
@@ -10,7 +10,7 @@ import dotenv from 'dotenv';
 
 dotenv.config({ path: path.join(__dirname, '..', '.env') });
 
-import { answerHeyKivi } from '../../src/main/heykivi/answer';
+import { answerAssistant } from '../../src/main/assistant/answer';
 import { retrieveContext } from '../../src/main/memory/retrieve';
 import { getDb, closeDb, getDbPath } from '../../src/main/db';
 import { tableCounts, diffCounts, usageTotals, estimatedCostUsd, type TableCounts } from './dbHelpers';
@@ -42,11 +42,11 @@ function loadCases(casesPath: string): QuestionCase[] {
   if (!fs.existsSync(casesPath)) {
     throw new Error(
       `question case file not found: ${casesPath}\n` +
-        `Scaffold one at eval/cases/questions.json (see eval/README.md), or pass a path explicitly.`
+        `Create one at eval/cases/questions.json (see README.md), or pass a path explicitly.`
     );
   }
   const parsed = JSON.parse(fs.readFileSync(casesPath, 'utf8'));
-  if (!Array.isArray(parsed)) throw new Error('question case file must be a JSON array — see eval/README.md');
+  if (!Array.isArray(parsed)) throw new Error('question case file must be a JSON array — see README.md');
   return parsed as QuestionCase[];
 }
 
@@ -59,10 +59,10 @@ function loadLatestIngest(): unknown | null {
 async function main() {
   const casesPath = process.argv[2] ?? path.join(__dirname, '..', 'cases', 'questions.json');
 
-  if (!process.env.KIVI_DB_PATH) {
+  if (!process.env.SEMANTIC_MEMORY_DB_PATH) {
     console.error(
-      'KIVI_DB_PATH is not set. Copy eval/.env.example to eval/.env and fill it in — ' +
-        'the eval harness refuses to guess a database path, to make sure it never touches your real kivi.db.'
+      'SEMANTIC_MEMORY_DB_PATH is not set. Copy eval/.env.example to eval/.env and fill it in — ' +
+        'the eval harness refuses to guess a database path, to make sure it never touches your real semantic-memory.db.'
     );
     process.exit(1);
   }
@@ -84,7 +84,7 @@ async function main() {
     const retrievalMs = Date.now() - retrievalStarted;
 
     const endToEndStarted = Date.now();
-    const response = await answerHeyKivi(c.question, appContext);
+    const response = await answerAssistant(c.question, appContext);
     const endToEndMs = Date.now() - endToEndStarted;
 
     const abstainCheckPassed = c.kind === 'absent-from-history' ? response.abstained === true : null;
@@ -189,7 +189,7 @@ function buildSummary(report: {
   lines.push('');
   if (abstainFailures.length > 0) {
     lines.push(
-      `**${abstainFailures.length} of ${absent.length} "absent-from-history" case(s) did NOT abstain — kivi answered a question it had no basis for.** ` +
+      `**${abstainFailures.length} of ${absent.length} "absent-from-history" case(s) did NOT abstain — semanticMemory answered a question it had no basis for.** ` +
         `See the flagged cases below before reading anything else in this report.`
     );
   } else if (absent.length > 0) {
@@ -202,7 +202,7 @@ function buildSummary(report: {
   lines.push('## latency, database growth, and usage');
   lines.push('');
   lines.push(`- average retrieval latency: ${avgRetrieval.toFixed(0)}ms`);
-  lines.push(`- average end-to-end (hey kivi) latency: ${avgEndToEnd.toFixed(0)}ms`);
+  lines.push(`- average end-to-end (ask memory) latency: ${avgEndToEnd.toFixed(0)}ms`);
   lines.push(
     `- database growth since ingest started: ${report.databaseGrowthSinceIngestStart.interactions} interaction(s), ` +
       `${report.databaseGrowthSinceIngestStart.memories} memor(y/ies), ` +

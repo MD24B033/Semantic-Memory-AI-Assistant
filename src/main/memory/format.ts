@@ -1,5 +1,5 @@
 // Turns raw speech into written text. Only preference-level memory reaches
-// this path — episodes and facts belong to Hey Kivi, not ordinary dictation.
+// this path — episodes and facts belong to Semantic Memory AI Assistant, not ordinary dictation.
 
 import { complete } from '../llm';
 import { getDb } from '../db';

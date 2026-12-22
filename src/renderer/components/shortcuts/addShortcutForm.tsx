@@ -32,7 +32,7 @@ export default function AddShortcutForm({ onAdd }: Props) {
           <Input value={phrase} onChange={(e) => setPhrase(e.target.value)} placeholder="my address" className="mt-1" />
         </label>
         <label className="min-w-[180px] flex-1 text-xs text-ink-faint">
-          kivi writes
+          the assistant writes
           <Textarea value={expansion} onChange={(e) => setExpansion(e.target.value)} placeholder="the longer thought…" rows={2} className="mt-1" />
         </label>
         <Button onClick={submit} disabled={saving || !phrase.trim() || !expansion.trim()} size="sm">

@@ -1,13 +1,6 @@
 // Pending resolutions: contradictions extraction found but did not act on.
 //
-// Before this file existed, extract.ts resolved a 'contradicts' match by
-// calling supersedeMemory() automatically (or rejecting the candidate
-// outright if the existing memory had origin 'user'). VISION.md and
-// POSITIONING.md both say Kivi should not do that silently — see
-// memory/extract.ts and ARCHITECTURE.md's "Part A" write-up for the full
-// reasoning. Now a contradiction is recorded here instead, the existing
-// memory is left untouched, and a person resolves it through one of the
-// three functions below.
+// Keep the existing memory active until the user resolves the conflict.
 //
 // Note on scope: this file intentionally has no "auto-dismiss if a similar
 // candidate is dismissed again later" logic. A dismissal only affects the

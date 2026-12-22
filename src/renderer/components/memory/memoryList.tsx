@@ -17,7 +17,7 @@ export default function MemoryList({ items, selectedId, onSave, onDelete, rowRef
       <div className="mt-8 border-l border-trace-dim py-2 pl-5">
         <p className="text-sm text-ink-dim">nothing to hold onto yet.</p>
         <p className="mt-1 text-xs text-ink-faint">
-          {typeLabel === 'episodes' ? 'dictations that become a moment will show up here.' : `add a ${typeLabel.slice(0, -1)} whenever you want kivi to keep it.`}
+          {typeLabel === 'episodes' ? 'dictations that become a moment will show up here.' : `add a ${typeLabel.slice(0, -1)} whenever you want the assistant to keep it.`}
         </p>
       </div>
     );

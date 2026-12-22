@@ -4,28 +4,28 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        bg: 'var(--kivi-bg)',
-        surface: 'var(--kivi-surface)',
-        well: 'var(--kivi-well)',
+        bg: 'var(--semantic-memory-bg)',
+        surface: 'var(--semantic-memory-surface)',
+        well: 'var(--semantic-memory-well)',
         border: {
-          DEFAULT: 'var(--kivi-border)',
-          strong: 'var(--kivi-border-strong)',
+          DEFAULT: 'var(--semantic-memory-border)',
+          strong: 'var(--semantic-memory-border-strong)',
         },
         ink: {
-          DEFAULT: 'var(--kivi-text)',
-          dim: 'var(--kivi-text-dim)',
-          faint: 'var(--kivi-text-faint)',
+          DEFAULT: 'var(--semantic-memory-text)',
+          dim: 'var(--semantic-memory-text-dim)',
+          faint: 'var(--semantic-memory-text-faint)',
         },
         accent: {
-          DEFAULT: 'var(--kivi-accent)',
-          foreground: 'var(--kivi-accent-foreground)',
-          dim: 'var(--kivi-accent-dim)',
+          DEFAULT: 'var(--semantic-memory-accent)',
+          foreground: 'var(--semantic-memory-accent-foreground)',
+          dim: 'var(--semantic-memory-accent-dim)',
         },
         trace: {
-          DEFAULT: 'var(--kivi-trace)',
-          dim: 'var(--kivi-trace-dim)',
+          DEFAULT: 'var(--semantic-memory-trace)',
+          dim: 'var(--semantic-memory-trace-dim)',
         },
-        danger: 'var(--kivi-danger)',
+        danger: 'var(--semantic-memory-danger)',
       },
       fontFamily: {
         sans: ['var(--font-sans)'],

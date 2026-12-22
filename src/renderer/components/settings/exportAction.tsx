@@ -26,7 +26,7 @@ export default function ExportAction({ onExport }: Props) {
 
   return (
     <div>
-      <p className="text-sm text-ink">everything kivi has</p>
+      <p className="text-sm text-ink">everything the assistant has</p>
       <p className="mt-1 text-xs text-ink-faint">
         dictations, memories, styles, dictionary, and shortcuts, as one file you keep.
       </p>

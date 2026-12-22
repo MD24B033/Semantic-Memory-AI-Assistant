@@ -1,5 +1,6 @@
 {
-  "name": "kivi",
+  "name": "semantic-memory-ai-assistant",
+  "productName": "Semantic Memory AI Assistant",
   "private": true,
   "version": "0.0.1",
   "main": "dist-electron/main/index.js",
@@ -51,4 +52,3 @@
     "vite-plugin-electron": "^0.28.8"
   }
 }
-

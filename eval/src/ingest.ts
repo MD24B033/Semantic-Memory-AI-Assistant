@@ -1,5 +1,5 @@
 // Ingests a JSONL corpus through the real dictation pipeline. See
-// eval/README.md for the input format and setup. Run via:
+// README.md for the input format and setup. Run via:
 //   npm run eval:ingest -- path/to/corpus.jsonl
 
 import path from 'node:path';
@@ -41,10 +41,10 @@ async function main() {
     console.error('usage: npm run eval:ingest -- <path-to-corpus.jsonl>');
     process.exit(1);
   }
-  if (!process.env.KIVI_DB_PATH) {
+  if (!process.env.SEMANTIC_MEMORY_DB_PATH) {
     console.error(
-      'KIVI_DB_PATH is not set. Copy eval/.env.example to eval/.env and fill it in — ' +
-        'the eval harness refuses to guess a database path, to make sure it never touches your real kivi.db.'
+      'SEMANTIC_MEMORY_DB_PATH is not set. Copy eval/.env.example to eval/.env and fill it in — ' +
+        'the eval harness refuses to guess a database path, to make sure it never touches your real semantic-memory.db.'
     );
     process.exit(1);
   }
@@ -53,7 +53,7 @@ async function main() {
     process.exit(1);
   }
 
-  fs.mkdirSync(path.dirname(process.env.KIVI_DB_PATH), { recursive: true });
+  fs.mkdirSync(path.dirname(process.env.SEMANTIC_MEMORY_DB_PATH), { recursive: true });
   const db = getDb(); // opens the eval database and runs every migration
   const before = tableCounts(db);
 

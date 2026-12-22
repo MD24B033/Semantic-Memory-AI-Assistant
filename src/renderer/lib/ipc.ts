@@ -1,9 +1,9 @@
-import type { KiviBridge } from '../../shared/types';
+import type { SemanticMemoryBridge } from '../../shared/types';
 
 declare global {
   interface Window {
-    kivi: KiviBridge;
+    semanticMemory: SemanticMemoryBridge;
   }
 }
 
-export const kivi: KiviBridge = window.kivi;
+export const semanticMemory: SemanticMemoryBridge = window.semanticMemory;

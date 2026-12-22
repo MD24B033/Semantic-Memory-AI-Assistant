@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { kivi } from '../lib/ipc';
+import { semanticMemory } from '../lib/ipc';
 import type { DictionaryEntry } from '../../shared/types';
 import AddEntryForm from '../components/dictionary/addEntryForm';
 import EntryList from '../components/dictionary/entryList';
@@ -13,7 +13,7 @@ export default function DictionaryView() {
     setLoading(true);
     setError(null);
     try {
-      setEntries(await kivi.listDictionary());
+      setEntries(await semanticMemory.listDictionary());
     } catch (e) {
       setError(e instanceof Error ? e.message : 'could not load dictionary');
     } finally {
@@ -27,7 +27,7 @@ export default function DictionaryView() {
 
   async function saveEntry(word: string, transformedWord: string) {
     try {
-      await kivi.upsertDictionaryEntry(word, transformedWord);
+      await semanticMemory.upsertDictionaryEntry(word, transformedWord);
       await load();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'could not save');
@@ -36,7 +36,7 @@ export default function DictionaryView() {
 
   async function removeEntry(word: string) {
     try {
-      await kivi.deleteDictionaryEntry(word);
+      await semanticMemory.deleteDictionaryEntry(word);
       await load();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'could not delete');
@@ -49,13 +49,13 @@ export default function DictionaryView() {
         <p className="text-xs text-ink-faint">dictionary</p>
         <h1 className="mt-2 text-[28px] font-normal leading-tight tracking-[-0.035em] text-ink">keep the names right.</h1>
         <p className="mt-2 text-sm leading-relaxed text-ink-dim">
-          tell kivi how a word should arrive. these substitutions happen before your dictation is shaped.
+          tell the assistant how a word should arrive. these substitutions happen before your dictation is shaped.
         </p>
       </header>
 
       <AddEntryForm onAdd={saveEntry} />
 
-      {error && <p role="alert" className="mb-4 border-l-2 border-danger pl-3 text-sm text-danger">kivi couldn’t save that word. {error}</p>}
+      {error && <p role="alert" className="mb-4 border-l-2 border-danger pl-3 text-sm text-danger">the assistant couldn’t save that word. {error}</p>}
       {loading && <p className="min-h-5 text-sm text-ink-faint">opening your dictionary…</p>}
 
       <EntryList entries={entries} onSave={saveEntry} onDelete={removeEntry} />

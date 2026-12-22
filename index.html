@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>kivi</title>
+    <title>Semantic Memory AI Assistant</title>
   </head>
   <body>
     <div id="root"></div>
@@ -19,23 +19,23 @@
           { id: 'm2', type: 'episode', content: 'the revised notes are due friday', useCase: 'mail', subject: 'revised notes', occurredAt: '2026-09-09T10:12:00.000Z', status: 'active', supersedes: null, occurrences: 1, origin: 'extracted', createdAt: now, updatedAt: now, sources: [{ id: 'i2', rawAsr: interactions[1].rawAsr, occurredAt: '2026-09-09T10:12:00.000Z', appContext: 'mail' }] },
           { id: 'm3', type: 'preference', content: 'keep work messages brief and warm', useCase: 'dictation', subject: 'writing', occurredAt: null, status: 'active', supersedes: null, occurrences: 3, origin: 'user', createdAt: now, updatedAt: now, sources: [] },
         ];
-        window.kivi = {
+        window.semanticMemory = {
           startDictation: async () => {}, stopDictation: async () => {}, getActiveApp: async () => 'messages', setActiveApp: async () => {},
           listInteractions: async () => interactions, submitTranscript: async (rawAsr, appContext) => ({ id: 'new', rawAsr, formattedText: rawAsr, appContext, mode: 'dictation', occurredAt: now, createdAt: now, updatedAt: now, metadata: null }),
-          askHeyKivi: async () => ({ text: 'you mentioned that dinner with maria is still being figured out.', usedMemories: [memories[0].content], abstained: false }),
+          askAssistant: async () => ({ text: 'you mentioned that dinner with maria is still being figured out.', usedMemories: [memories[0].content], abstained: false }),
           listMemories: async () => memories, listEpisodes: async () => memories.filter((memory) => memory.type === 'episode'), createMemory: async (input) => ({ id: 'new', ...input, useCase: input.useCase ?? 'global', subject: input.subject ?? null, occurredAt: null, status: 'active', supersedes: null, occurrences: 1, origin: 'user', createdAt: now, updatedAt: now }), updateMemory: async () => memories[0], deleteMemory: async () => {},
           listStyles: async () => [{ appContext: 'mail', instructions: 'keep the note kind, direct, and no longer than it needs to be.' }], upsertStyle: async (appContext, instructions) => ({ appContext, instructions }), deleteStyle: async () => {},
           listDictionary: async () => [{ word: 'sarvam', transformedWord: 'Sarvam' }], upsertDictionaryEntry: async (word, transformedWord) => ({ word, transformedWord }), deleteDictionaryEntry: async () => {},
           listShortcuts: async () => [{ phrase: 'my address', expansion: '42, Example Street, Bengaluru' }], upsertShortcut: async (phrase, expansion) => ({ phrase, expansion }), deleteShortcut: async () => {},
           getSettingsStatus: async () => ({
             model: { name: 'openai/gpt-oss-120b', apiKeyPresent: true },
-            database: { path: 'C:/Users/example/AppData/Roaming/kivi/kivi.db', sizeBytes: 131072 },
+            database: { path: 'C:/Users/example/AppData/Roaming/Semantic Memory AI Assistant/semantic-memory.db', sizeBytes: 131072 },
             counts: { interactions: 12, memoriesByType: { episode: 2, preference: 3, skill: 1, fact: 1 }, superseded: 1, deleted: 0, pendingResolutions: 1 },
             lastExtraction: { ranAt: now, created: 1, reinforced: 0, pending: 1, rejected: 0 },
             usage: { totalCalls: 17, totalInputTokens: 4763, totalOutputTokens: 3631 },
             settings: { patternThreshold: 2, extractionEnabled: true },
           }),
-          setPatternThreshold: async () => {}, setExtractionEnabled: async () => {}, exportData: async () => ({ saved: true, path: 'C:/Users/example/Desktop/kivi-export.json' }),
+          setPatternThreshold: async () => {}, setExtractionEnabled: async () => {}, exportData: async () => ({ saved: true, path: 'C:/Users/example/Desktop/semantic-memory-export.json' }),
           resetMemories: async () => {}, resetMemoriesAndInteractions: async () => {}, resetDatabase: async () => {},
           listPendingResolutions: async () => [{
             id: 'p1', createdAt: now,

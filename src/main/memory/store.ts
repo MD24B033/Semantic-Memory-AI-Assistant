@@ -201,7 +201,7 @@ export function reinforceMemory(
 
 /**
  * Replace a memory rather than overwriting it. The old row stays, marked
- * superseded, so what Kivi used to believe is still inspectable.
+ * superseded, so what the assistant used to believe is still inspectable.
  */
 export function supersedeMemory(oldId: string, input: NewMemory): Memory {
   const db = getDb();

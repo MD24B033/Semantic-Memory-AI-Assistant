@@ -1,17 +1,3 @@
-// Decides what a dictation leaves behind.
-//
-// ─────────────────────────────────────────────────────────────────────────────
-// THE CRITERION BELOW IS A PLACEHOLDER AND IS NOT YOUR POSITION.
-//
-// What extraction keeps and what it discards is the product decision this
-// whole system rests on. It has to come from you, not from a default someone
-// else wrote. Replace CRITERION before trusting anything this produces.
-//
-// The current text deliberately keeps almost everything, which is the failure
-// mode the assignment warns about: a system that learns ten things when three
-// create value. If you run it as-is, expect noise.
-// ─────────────────────────────────────────────────────────────────────────────
-
 import { completeJson } from '../llm';
 import { logExtractionRun, logModelCall } from '../settings/usage';
 import { createMemory, reinforceMemory, listMemories } from './store';
@@ -26,9 +12,7 @@ import type {
 } from '../../shared/types';
 
 const CRITERION = `
-PLACEHOLDER — replace this.
-
-Keep anything that could be useful in a later dictation.
+Keep explicit, reusable preferences, recurring workflows, stable facts about the speaker, and concrete commitments likely to matter in a future conversation. Skip filler, quoted examples, one-off formatting instructions, credentials and payment details. Prefer the smallest useful set of independent memories.
 `;
 
 const SYSTEM = `You read a single dictation and decide what, if anything, is
@@ -159,22 +143,7 @@ export async function extractFrom(
   return { created, reinforced, pending, rejected, usage };
 }
 
-/**
- * Naive matching: same type and subject, with heavy word overlap.
- *
- * This is deliberately crude. Real deduplication wants embeddings, or a second
- * model call comparing the candidate to what is already stored. Swap this out
- * once the criterion is settled and you know what "the same memory" means.
- *
- * The 0.3–0.6 "contradicts" band used to fail cheaply: a false positive here
- * meant, at worst, an unwanted silent supersede or an unwanted rejection.
- * Since a contradiction now creates a pending resolution someone has to look
- * at and decide on (see memory/resolutions.ts), a false positive costs the
- * person an actual interruption — two claims that merely share vocabulary can
- * land in their queue looking like a disagreement that was never real. The
- * heuristic is left as-is per instruction, but its precision is no longer a
- * free variable — see ARCHITECTURE.md's "Part A" note.
- */
+// Word overlap estimates similarity. Ambiguous matches need human review.
 function findMatch(
   candidate: Candidate,
   existing: Memory[]

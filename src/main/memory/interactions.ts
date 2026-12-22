@@ -91,10 +91,10 @@ export function listInteractions(limit = 100): Interaction[] {
 
 /**
  * Recent dictations in one app — used as light context when formatting and
- * when Hey Kivi answers a request in that app.
+ * when Semantic Memory AI Assistant answers a request in that app.
  *
  * Only formatted, dictation-mode interactions qualify. `mode = 'dictation'`
- * keeps Hey Kivi's own logged Q&A out of this window (it would otherwise
+ * keeps Semantic Memory AI Assistant's own logged Q&A out of this window (it would otherwise
  * read back as a "recent dictation" the next time something formats).
  * `formatted_text IS NOT NULL` keeps the interaction currently being
  * formatted out of its own window: its row exists (raw_asr inserted) but

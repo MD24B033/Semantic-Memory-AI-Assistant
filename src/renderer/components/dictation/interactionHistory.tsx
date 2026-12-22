@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { kivi } from '../../lib/ipc';
+import { semanticMemory } from '../../lib/ipc';
 import type { AppContext, Interaction } from '../../../shared/types';
 
 interface Props {
@@ -15,7 +15,7 @@ export default function InteractionHistory({ appContext, refreshToken }: Props) 
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    kivi.listInteractions().then((all) => {
+    semanticMemory.listInteractions().then((all) => {
       if (cancelled) return;
       setInteractions(all.filter((i) => i.appContext === appContext && i.mode === 'dictation'));
       setLoading(false);
@@ -30,7 +30,7 @@ export default function InteractionHistory({ appContext, refreshToken }: Props) 
     return (
       <div className="py-4">
         <p className="text-sm text-ink-dim">your first thought here will make a small trail.</p>
-        <p className="mt-1 text-xs text-ink-faint">past dictations stay connected to what kivi remembers.</p>
+        <p className="mt-1 text-xs text-ink-faint">past dictations stay connected to what the assistant remembers.</p>
       </div>
     );
   }

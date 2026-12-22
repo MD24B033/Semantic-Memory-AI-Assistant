@@ -35,7 +35,7 @@ export default function MemoryRow({ memory, selected, rowRef, onSave, onDelete }
       layout={!reduceMotion}
       transition={{ duration: 0.18 }}
       className={`relative border-b border-border py-5 pl-6 pr-2 last:border-b-0 ${
-        selected ? 'bg-surface shadow-[inset_2px_0_0_var(--kivi-accent)]' : ''
+        selected ? 'bg-surface shadow-[inset_2px_0_0_var(--semantic-memory-accent)]' : ''
       } ${memory.status !== 'active' ? 'opacity-65' : ''}`}
     >
       <span

@@ -43,7 +43,7 @@ export default function AddStyleForm({ onAdd }: Props) {
           <Input value={appContext} onChange={(e) => setAppContext(e.target.value)} placeholder="for example, mail" autoFocus className="mt-1" />
         </label>
         <label className="block text-xs text-ink-faint">
-          a small note for kivi
+          a small note for the assistant
           <Textarea value={instructions} onChange={(e) => setInstructions(e.target.value)} placeholder="friendly, brief, and clear…" rows={3} className="mt-1" />
         </label>
       </div>

@@ -28,12 +28,12 @@ export default function AddEntryForm({ onAdd }: Props) {
     <section className="mb-7 flex flex-wrap items-end gap-x-4 gap-y-3 border-y border-border bg-surface px-5 py-4">
       <label className="min-w-[170px] flex-1 text-xs text-ink-faint">
         heard as
-        <Input value={word} onChange={(e) => setWord(e.target.value)} placeholder="word" aria-label="word kivi hears" className="mt-1 text-sm" />
+        <Input value={word} onChange={(e) => setWord(e.target.value)} placeholder="word" aria-label="word the assistant hears" className="mt-1 text-sm" />
       </label>
       <ArrowRight aria-hidden="true" size={16} className="mb-2 text-trace" />
       <label className="min-w-[170px] flex-1 text-xs text-ink-faint">
         arrives as
-        <Input value={transformed} onChange={(e) => setTransformed(e.target.value)} placeholder="becomes" aria-label="word kivi writes" className="mt-1 text-sm" />
+        <Input value={transformed} onChange={(e) => setTransformed(e.target.value)} placeholder="becomes" aria-label="word the assistant writes" className="mt-1 text-sm" />
       </label>
       <Button onClick={submit} disabled={saving || !word.trim() || !transformed.trim()} size="sm">
         <Plus aria-hidden="true" size={13} />

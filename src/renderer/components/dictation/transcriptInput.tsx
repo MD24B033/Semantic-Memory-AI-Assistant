@@ -55,7 +55,7 @@ export default function TranscriptBox({
     <div className={className}>
       <div
         onClick={() => ref.current?.focus()}
-        className={`cursor-text border-y bg-well px-5 py-4 ${focused ? 'border-border-strong shadow-[inset_3px_0_0_var(--kivi-accent)]' : 'border-border'} ${disabled ? 'opacity-60' : ''}`}
+        className={`cursor-text border-y bg-well px-5 py-4 ${focused ? 'border-border-strong shadow-[inset_3px_0_0_var(--semantic-memory-accent)]' : 'border-border'} ${disabled ? 'opacity-60' : ''}`}
       >
         <div className="mb-3 flex items-center justify-between text-xs">
           <span className="text-ink-dim">what you want to say</span>

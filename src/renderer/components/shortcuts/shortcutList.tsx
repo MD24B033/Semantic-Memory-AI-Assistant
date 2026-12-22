@@ -15,7 +15,7 @@ export default function ShortcutList({ shortcuts, onSave, onDelete }: Props) {
   return (
     <section>
       <div className="mb-3 flex items-baseline justify-between">
-        <p className="text-sm text-ink">the phrases kivi expands</p>
+        <p className="text-sm text-ink">the phrases the assistant expands</p>
         <p className="text-xs text-ink-faint">{shortcuts.length} saved</p>
       </div>
       <ul>{shortcuts.map((shortcut) => <ShortcutRow key={shortcut.phrase} shortcut={shortcut} onSave={onSave} onDelete={onDelete} />)}</ul>

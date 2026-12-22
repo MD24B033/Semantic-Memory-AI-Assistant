@@ -10,15 +10,18 @@ dotenv.config({ path: path.join(__dirname, '..', '.env') });
 import { getDbPath } from '../../src/main/db';
 
 function main() {
-  if (!process.env.KIVI_DB_PATH) {
+  if (!process.env.SEMANTIC_MEMORY_DB_PATH) {
     console.error(
-      'KIVI_DB_PATH is not set. Copy eval/.env.example to eval/.env and fill it in — ' +
+      'SEMANTIC_MEMORY_DB_PATH is not set. Copy eval/.env.example to eval/.env and fill it in — ' +
         'refusing to guess which database to delete.'
     );
     process.exit(1);
   }
 
   const dbPath = getDbPath();
+  if (path.resolve(dbPath) !== path.resolve(__dirname, '../eval.db')) {
+    throw new Error('Reset only supports the dedicated eval/eval.db database.');
+  }
   let removed = 0;
   for (const suffix of ['', '-journal', '-wal', '-shm']) {
     const p = dbPath + suffix;

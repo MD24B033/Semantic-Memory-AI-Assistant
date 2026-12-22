@@ -22,7 +22,7 @@ export default function ExtractionToggle({ enabled, onChange }: Props) {
       <div>
         <p className="text-sm text-ink">remembering</p>
         <p className="mt-1 text-xs text-ink-faint">
-          when this is off, kivi still shapes what you say, but stops deciding what to keep.
+          when this is off, the assistant still shapes what you say, but stops deciding what to keep.
         </p>
       </div>
       <button
@@ -40,7 +40,7 @@ export default function ExtractionToggle({ enabled, onChange }: Props) {
           aria-hidden="true"
           className={`absolute top-0.5 h-4 w-4 rounded-full transition-transform ${
             enabled
-              ? 'translate-x-[22px] bg-[var(--kivi-accent-foreground)]'
+              ? 'translate-x-[22px] bg-[var(--semantic-memory-accent-foreground)]'
               : 'translate-x-0.5 bg-ink-faint'
           }`}
         />

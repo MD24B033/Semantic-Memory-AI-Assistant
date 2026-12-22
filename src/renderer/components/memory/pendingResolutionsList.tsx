@@ -14,7 +14,7 @@ export default function PendingResolutionsList({ items, onKeep, onReplace, onDis
       <div className="border-l border-trace-dim py-2 pl-5">
         <p className="text-sm text-ink-dim">nothing&apos;s waiting on a decision right now.</p>
         <p className="mt-1 text-xs text-ink-faint">
-          when something you say doesn&apos;t match what kivi already has, it&apos;ll show up here.
+          when something you say doesn&apos;t match what the assistant already has, it&apos;ll show up here.
         </p>
       </div>
     );
@@ -23,7 +23,7 @@ export default function PendingResolutionsList({ items, onKeep, onReplace, onDis
   return (
     <div>
       <p className="mb-1 text-sm text-ink-dim">
-        sometimes what you say doesn&apos;t match what kivi already has. you decide which one&apos;s right.
+        sometimes what you say doesn&apos;t match what the assistant already has. you decide which one&apos;s right.
       </p>
       <ul className="mt-5">
         {items.map((item) => (

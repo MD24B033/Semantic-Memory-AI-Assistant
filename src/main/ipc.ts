@@ -4,7 +4,7 @@ import type {
   AppContext,
   DictionaryEntry,
   ExportResult,
-  HeyKiviResponse,
+  AssistantResponse,
   Interaction,
   Memory,
   MemoryWithProvenance,
@@ -15,7 +15,7 @@ import type {
   Style,
 } from '../shared/types';
 import { submitTranscript } from './pipeline';
-import { answerHeyKivi } from './heykivi/answer';
+import { answerAssistant } from './assistant/answer';
 import { listInteractions } from './memory/interactions';
 import {
   createMemory,
@@ -77,9 +77,9 @@ export function registerIpcHandlers(getOverlayWindow: () => BrowserWindow | null
   );
 
   ipcMain.handle(
-    IPC_CHANNELS.askHeyKivi,
-    async (_e, request: string, appContext: AppContext): Promise<HeyKiviResponse> =>
-      answerHeyKivi(request, appContext),
+    IPC_CHANNELS.askAssistant,
+    async (_e, request: string, appContext: AppContext): Promise<AssistantResponse> =>
+      answerAssistant(request, appContext),
   );
 
   ipcMain.handle(IPC_CHANNELS.getActiveApp, async () => activeApp);

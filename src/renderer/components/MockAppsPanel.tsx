@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Code2, Mail, MessageCircle } from 'lucide-react';
-import { kivi } from '../lib/ipc';
+import { semanticMemory } from '../lib/ipc';
 import type { AppContext, Interaction } from '../../shared/types';
 import MessagesSurface from './mockApps/messagesSurface';
 import MailSurface from './mockApps/mailSurface';
@@ -33,7 +33,7 @@ export default function MockAppsPanel({ activeAppId, onSelect, refreshToken }: M
 
   useEffect(() => {
     let cancelled = false;
-    kivi.listInteractions().then((all) => {
+    semanticMemory.listInteractions().then((all) => {
       if (!cancelled) setInteractions(all);
     });
     return () => {
@@ -106,6 +106,6 @@ function MockAppSurface({
     case 'editor':
       return <EditorSurface content={content} />;
     default:
-      return <div className="text-sm text-[var(--kivi-text-dim)]">{description}</div>;
+      return <div className="text-sm text-[var(--semantic-memory-text-dim)]">{description}</div>;
   }
 }

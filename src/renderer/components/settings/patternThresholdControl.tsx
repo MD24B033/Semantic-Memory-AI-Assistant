@@ -28,7 +28,7 @@ export default function PatternThresholdControl({ value, onSave }: Props) {
     <div>
       <p className="text-sm text-ink">how many times before it sticks</p>
       <p className="mt-1 text-xs text-ink-faint">
-        a preference needs to come up this many times before kivi treats it as real, not a
+        a preference needs to come up this many times before the assistant treats it as real, not a
         one-off.
       </p>
       <div className="mt-3 flex items-center gap-3">

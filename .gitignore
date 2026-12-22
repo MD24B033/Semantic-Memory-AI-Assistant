@@ -11,3 +11,8 @@ eval/*.db
 eval/*.db-journal
 eval/*.db-wal
 eval/*.db-shm
+
+*.tsbuildinfo
+*.db*
+.env.*
+!.env.example

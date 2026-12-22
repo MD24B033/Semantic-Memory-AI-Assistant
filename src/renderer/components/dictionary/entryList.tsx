@@ -15,7 +15,7 @@ export default function EntryList({ entries, onSave, onDelete }: Props) {
   return (
     <section>
       <div className="mb-3 flex items-baseline justify-between">
-        <p className="text-sm text-ink">the words kivi checks</p>
+        <p className="text-sm text-ink">the words the assistant checks</p>
         <p className="text-xs text-ink-faint">{entries.length} saved</p>
       </div>
       <ul>

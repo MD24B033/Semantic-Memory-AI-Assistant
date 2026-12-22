@@ -96,8 +96,8 @@ function pending() {
 }
 
 function main() {
-  if (!process.env.KIVI_DB_PATH) {
-    console.error('KIVI_DB_PATH is not set — copy eval/.env.example to eval/.env first.');
+  if (!process.env.SEMANTIC_MEMORY_DB_PATH) {
+    console.error('SEMANTIC_MEMORY_DB_PATH is not set — copy eval/.env.example to eval/.env first.');
     process.exit(1);
   }
 
@@ -169,7 +169,7 @@ function summary(r: any): string {
   L.push(`${r.counts.interactions} interactions ingested, ${r.counts.memories} memories total.`);
   L.push('');
 
-  L.push('## what kivi learned');
+  L.push('## what semanticMemory learned');
   L.push('');
   for (const [label, key] of [
     ['facts', 'facts'],
@@ -194,12 +194,12 @@ function summary(r: any): string {
   L.push('');
   L.push(
     r.pendingResolutions.length
-      ? `${r.pendingResolutions.length} contradiction(s) are waiting for the person to resolve — kivi did not decide on its own.`
+      ? `${r.pendingResolutions.length} contradiction(s) are waiting for the person to resolve — semanticMemory did not decide on its own.`
       : '_no contradictions are pending_'
   );
   L.push('');
 
-  L.push('## what kivi deliberately ignored');
+  L.push('## what semanticMemory deliberately ignored');
   L.push('');
   L.push(
     `${r.deliberatelyIgnored.length} of ${r.counts.interactions} ingested records produced no memory. ` +
