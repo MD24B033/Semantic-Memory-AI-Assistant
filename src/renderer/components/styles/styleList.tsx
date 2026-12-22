@@ -1,3 +1,4 @@
+// List the writing styles available to the formatter.
 import type { Style } from '../../../shared/types';
 import StyleRow from './styleRow';
 

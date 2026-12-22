@@ -1,3 +1,4 @@
+// Display cumulative model usage in Settings.
 import type { SettingsStatus } from '../../../shared/types';
 import { formatCount } from '../../lib/utils';
 

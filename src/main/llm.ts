@@ -1,5 +1,4 @@
-// Groq API client (OpenAI-compatible chat completions). Model calls only —
-// no product decisions here.
+// Send model requests from the main process so the renderer never needs the API key.
 
 const API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 export const MODEL = 'openai/gpt-oss-120b';

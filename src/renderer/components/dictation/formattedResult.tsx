@@ -1,3 +1,4 @@
+// Show the formatted transcript for a single dictation.
 import type { Interaction } from '../../../shared/types';
 import { Check } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';

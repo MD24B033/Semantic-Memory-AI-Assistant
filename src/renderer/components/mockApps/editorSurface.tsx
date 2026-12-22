@@ -1,3 +1,4 @@
+// Simulate the code editor destination for formatted text.
 interface Props {
   content: string | null;
 }

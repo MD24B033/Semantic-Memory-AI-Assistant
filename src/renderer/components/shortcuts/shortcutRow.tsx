@@ -1,3 +1,4 @@
+// Manage a trigger phrase and its expansion.
 import { useState } from 'react';
 import { Pencil, Quote, Trash2 } from 'lucide-react';
 import type { Shortcut } from '../../../shared/types';

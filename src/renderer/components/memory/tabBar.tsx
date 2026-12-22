@@ -1,3 +1,4 @@
+// Filter the memory view by category.
 import type { MemoryType } from '../../../shared/types';
 import * as Tabs from '@radix-ui/react-tabs';
 

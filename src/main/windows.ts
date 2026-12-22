@@ -1,4 +1,4 @@
-// Main window + overlay window factories.
+// Configure the workspace and its separate status overlay.
 
 import path from 'node:path';
 import { BrowserWindow, screen } from 'electron';

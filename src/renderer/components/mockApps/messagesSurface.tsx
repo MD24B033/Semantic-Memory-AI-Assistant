@@ -1,3 +1,4 @@
+// Preview conversational dictation in a simulated chat.
 interface Props {
   content: string | null;
 }

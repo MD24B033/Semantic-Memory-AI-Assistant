@@ -1,5 +1,4 @@
-// Accumulates model usage and extraction-run history so the settings view has
-// somewhere real to read from, instead of guessing from console logs.
+// Record token counts, latency, and extraction outcomes for the usage panel.
 
 import { randomUUID } from 'node:crypto';
 import { getDb } from '../db';

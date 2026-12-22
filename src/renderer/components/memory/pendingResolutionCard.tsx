@@ -1,3 +1,4 @@
+// Present competing memories for a user decision.
 import { useState } from 'react';
 import type { PendingResolutionWithContext } from '../../../shared/types';
 import { Button } from '../ui/button';

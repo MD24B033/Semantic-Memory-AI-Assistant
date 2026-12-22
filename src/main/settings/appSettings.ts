@@ -1,7 +1,4 @@
-// Key-value settings that control app behaviour (as opposed to settings/store.ts,
-// which holds user-authored content like styles/dictionary/shortcuts). Backed by
-// app_settings so these persist across restarts — unlike ipc.ts's in-memory
-// `activeApp`, which is a known, separate gap.
+// Manage application preferences independently of writing styles.
 
 import { getDb } from '../db';
 

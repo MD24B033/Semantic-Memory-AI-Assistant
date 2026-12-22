@@ -1,3 +1,4 @@
+// Display the interactions behind a memory.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { MemoryWithProvenance } from '../../../shared/types';
 import { LocateFixed, RotateCcw } from 'lucide-react';

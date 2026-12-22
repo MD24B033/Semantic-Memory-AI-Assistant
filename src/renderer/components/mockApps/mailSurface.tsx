@@ -1,3 +1,4 @@
+// Preview formatted text in a simulated email composer.
 interface Props {
   content: string | null;
 }

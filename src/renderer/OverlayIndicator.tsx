@@ -1,3 +1,4 @@
+// Render the compact status surface outside the main workspace.
 // Content rendered inside the overlay window. The overlay's own
 // show/hide (driven by startDictation/stopDictation) is the only state
 // signal for now — this is a static listening indicator.

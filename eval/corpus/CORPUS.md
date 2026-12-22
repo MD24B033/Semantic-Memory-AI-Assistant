@@ -1,4 +1,4 @@
-# Evaluation corpus
+# Semantic Memory AI Assistant evaluation corpus
 
 500 transcript-like records for one synthetic user, covering roughly three
 months of working days (3 March – 29 May 2026).
@@ -13,6 +13,8 @@ months of working days (3 March – 29 May 2026).
 | `generate.js` | the generator |
 
 ## Regenerating
+
+Run `npm run corpus:generate` from the project root or use these commands from `eval/corpus`. Both write the dataset and manifest beside the generator.
 
 ```
 node generate.js           # default seed 20260301

@@ -10,9 +10,11 @@
  */
 
 const fs = require('fs');
+const path = require('node:path');
 
 // deterministic PRNG so regeneration doesn't invalidate the manifest
-let seed = Number(process.argv[2] ?? 20260301);
+const initialSeed = Number(process.argv[2] ?? 20260301);
+let seed = initialSeed;
 function rnd() {
   seed = (seed * 1103515245 + 12345) & 0x7fffffff;
   return seed / 0x7fffffff;
@@ -237,9 +239,10 @@ manifest.forEach(m => {
 });
 manifest.sort((a, b) => a.line - b.line);
 
-fs.writeFileSync('corpus.jsonl', records.map(r => JSON.stringify(r)).join('\n') + '\n');
-fs.writeFileSync('manifest.json', JSON.stringify({
-  generated: 'deterministic, seed 20260301',
+fs.writeFileSync(path.join(__dirname, 'corpus.jsonl'), records.map(r => JSON.stringify({ occurred_at: r.occurred_at, ...r })).join('\n') + '\n');
+fs.writeFileSync(path.join(__dirname, 'manifest.json'), JSON.stringify({
+  project: 'Semantic Memory AI Assistant',
+  generated: 'deterministic, seed ' + initialSeed,
   total: records.length,
   persona: 'persona.md',
   note: 'line numbers are 1-based and correspond to lines in corpus.jsonl',

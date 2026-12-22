@@ -1,3 +1,4 @@
+// Edit a single set of formatting instructions.
 import { useState } from 'react';
 import { Pencil, Trash2 } from 'lucide-react';
 import type { Style } from '../../../shared/types';

@@ -1,4 +1,4 @@
-// App lifecycle, window creation.
+// Initialize storage, create the workspace and overlay, then register IPC handlers.
 
 import 'dotenv/config';
 import { app, BrowserWindow } from 'electron';

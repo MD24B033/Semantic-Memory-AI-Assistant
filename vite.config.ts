@@ -1,3 +1,4 @@
+// Bundle the Electron main process and preload separately from React.
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import electron from 'vite-plugin-electron/simple';

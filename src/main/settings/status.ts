@@ -1,5 +1,4 @@
-// Aggregates everything the settings view's read-only section shows into one
-// call, so the renderer needs a single round trip to render the whole page.
+// Collect a snapshot of local storage and model activity for Settings.
 
 import fs from 'node:fs';
 import { getDb, getDbPath } from '../db';

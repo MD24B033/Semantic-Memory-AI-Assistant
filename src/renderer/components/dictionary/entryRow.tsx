@@ -1,3 +1,4 @@
+// Edit a spoken term and its preferred written form.
 import { useState } from 'react';
 import { ArrowRight, Pencil, Trash2 } from 'lucide-react';
 import type { DictionaryEntry } from '../../../shared/types';

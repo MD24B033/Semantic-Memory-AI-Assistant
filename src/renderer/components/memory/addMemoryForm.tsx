@@ -1,3 +1,4 @@
+// Capture a memory explicitly supplied by the user.
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import type { MemoryUseCase } from '../../../shared/types';

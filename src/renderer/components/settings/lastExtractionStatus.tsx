@@ -1,3 +1,4 @@
+// Summarize the most recent memory extraction run.
 import type { SettingsStatus } from '../../../shared/types';
 
 interface Props {

@@ -1,7 +1,4 @@
-// Reads and writes for styles, dictionary and shortcuts — the configuration
-// tables format.ts reads from when it formats a dictation. Separate from
-// memory/store.ts because these are user-authored settings, not extracted
-// knowledge about the user.
+// Persist the writing rules users edit in the workspace.
 
 import { getDb } from '../db';
 import type { AppContext, DictionaryEntry, Shortcut, Style } from '../../shared/types';

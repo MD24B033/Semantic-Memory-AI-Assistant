@@ -1,3 +1,4 @@
+-- Track app settings, model usage, and extraction history.
 CREATE TABLE IF NOT EXISTS app_settings (
   key   TEXT PRIMARY KEY,
   value TEXT NOT NULL

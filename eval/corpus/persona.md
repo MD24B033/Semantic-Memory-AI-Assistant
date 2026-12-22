@@ -1,4 +1,4 @@
-# Corpus persona
+# Synthetic user for Semantic Memory AI Assistant
 
 **Name:** Nikhil Rao
 **Role:** Backend engineer, platform team, a mid-size fintech in Bengaluru

@@ -1,4 +1,4 @@
-// Orchestrates one dictation end to end: store, format, extract.
+// Coordinate transcript processing and memory extraction for a single interaction.
 
 import { createInteraction, setFormattedText } from './memory/interactions';
 import { formatTranscript } from './memory/format';

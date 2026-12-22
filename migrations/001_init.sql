@@ -1,3 +1,4 @@
+-- Create the interaction history, memory provenance, and writing preferences.
 CREATE TABLE IF NOT EXISTS interactions (
   id             TEXT PRIMARY KEY,
   raw_asr        TEXT NOT NULL,

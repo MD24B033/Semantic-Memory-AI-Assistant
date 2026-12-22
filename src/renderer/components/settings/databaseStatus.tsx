@@ -1,3 +1,4 @@
+// Show where the local database lives and how much space it uses.
 import { formatBytes } from '../../lib/utils';
 
 interface Props {
